@@ -882,36 +882,36 @@
   </main>
 
   <script>
-    // Hand-painted gouache illustrations for 6 Companion Animals
+    // Hand-painted gouache illustrations for 6 Guardian Familiars
     const COMPANION_SVGS = {
       CAT: {
         name: "貓",
-        sub: "慵懶療癒",
+        sub: "治癒呼嚕靈",
         img: "./assets/animal_cat.jpg"
       },
       DOG: {
         name: "狗",
-        sub: "暖心陪伴",
+        sub: "暖心守護靈",
         img: "./assets/animal_dog.jpg"
       },
       PARROT: {
         name: "鸚鵡",
-        sub: "元氣可愛",
+        sub: "元氣報喜靈",
         img: "./assets/animal_parrot.jpg"
       },
       RABBIT: {
         name: "兔子",
-        sub: "溫柔敏感",
+        sub: "柔光感應靈",
         img: "./assets/animal_rabbit.jpg"
       },
       CAPYBARA: {
         name: "水豚",
-        sub: "情緒穩定",
+        sub: "佛系定心靈",
         img: "./assets/animal_capybara.jpg"
       },
       HAMSTER: {
         name: "倉鼠",
-        sub: "細膩囤貨",
+        sub: "聚寶小魔獸",
         img: "./assets/animal_hamster.jpg"
       }
     };
@@ -1065,8 +1065,8 @@
       {
         id: "companion",
         type: "companion",
-        title: "如果可以選一隻小夥伴陪你一起窩在房間裡，你會選誰？",
-        hint: "選一隻最能代表你理想日常的小夥伴"
+        title: "在你的小窩裡，住著一隻會與你締約的「居家守護靈」，你直覺牠是？",
+        hint: "選一隻最能與你的小窩產生共鳴的魔法小夥伴"
       },
       {
         id: "recharge",
@@ -1454,16 +1454,16 @@
       document.getElementById("result-animal-badge").innerHTML = `<img src="${portrait.animalImg}" alt="${portrait.animalName}" />`;
       document.getElementById("result-title").textContent = profile.title;
       document.getElementById("result-style-en").textContent = profile.en;
-      document.getElementById("result-companion-note").textContent = `守護小夥伴：${companion.name} × 魔法共鳴中`;
+      document.getElementById("result-companion-note").textContent = `契約守護靈：${companion.name}（${companion.sub}）× 魔法共鳴中`;
       document.getElementById("result-portrait-caption").textContent = `精靈屬性：${profile.title} × ${companion.name}`;
       document.getElementById("result-desc").textContent = profile.desc;
       document.getElementById("result-magic-label").textContent = `✦ 你的專屬居家魔法：${profile.magicName}`;
       document.getElementById("result-magic").textContent = profile.magicDesc;
       document.getElementById("result-snapshot").textContent = snapshotText;
-      document.getElementById("result-roommate-label").textContent = `✦ 最佳室友小夥伴：${roommateMatch.partnerName}`;
+      document.getElementById("result-roommate-label").textContent = `✦ 最佳同行守護靈：${roommateMatch.partnerName}`;
       document.getElementById("result-roommate-avatar").innerHTML = `<img src="${COMPANION_SVGS[roommateMatch.partnerKey].img}" alt="${roommateMatch.partnerName}" />`;
       document.getElementById("result-roommate").textContent = roommateMatch.desc;
-      document.getElementById("result-clash-label").textContent = `✦ 需磨合的室友小夥伴：${roommateMatch.clashName}`;
+      document.getElementById("result-clash-label").textContent = `✦ 需磨合的守護靈：${roommateMatch.clashName}`;
       document.getElementById("result-clash-avatar").innerHTML = `<img src="${COMPANION_SVGS[roommateMatch.clashKey].img}" alt="${roommateMatch.clashName}" />`;
       document.getElementById("result-clash").textContent = roommateMatch.clashDesc;
       document.getElementById("result-advice").textContent = profile.advice;
