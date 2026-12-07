@@ -767,6 +767,47 @@
       border-radius: 50%;
       border: 1px solid rgba(0, 0, 0, 0.08);
     }
+
+    /* Generated Card Image Preview Modal */
+    .save-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(77, 67, 61, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .save-modal-box {
+      width: 100%;
+      max-width: 380px;
+      max-height: 90dvh;
+      background: var(--surface);
+      border: 1px solid var(--beige-line);
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: center;
+      overflow-y: auto;
+      box-shadow: 0 20px 48px rgba(45, 35, 30, 0.2);
+    }
+
+    .save-modal-tip {
+      font-size: 0.84rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .save-modal-img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--beige-line);
+      display: block;
+      margin-bottom: 14px;
+    }
   </style>
 </head>
 <body>
@@ -880,6 +921,15 @@
       <button type="button" id="btn-replay" class="replay-btn">再測一次</button>
     </section>
   </main>
+
+  <!-- Image Save Preview Modal (guarantees mobile & LINE browser saving) -->
+  <div id="save-modal" class="save-modal hidden" role="dialog" aria-modal="true" aria-label="儲存小窩精靈卡">
+    <div class="save-modal-box fade-in">
+      <p class="save-modal-tip">圖片已生成！手機可直接<strong>長按圖片</strong>儲存 ♡</p>
+      <img id="save-modal-img" class="save-modal-img" alt="我的小窩精靈卡" />
+      <button type="button" id="btn-close-modal" class="btn-primary">關閉預覽</button>
+    </div>
+  </div>
 
   <script>
     // Hand-painted gouache illustrations for 6 Guardian Familiars
@@ -1511,6 +1561,16 @@
       }, delay);
     }
 
+    document.getElementById("btn-close-modal").addEventListener("click", () => {
+      document.getElementById("save-modal").classList.add("hidden");
+    });
+
+    document.getElementById("save-modal").addEventListener("click", (e) => {
+      if (e.target.id === "save-modal") {
+        document.getElementById("save-modal").classList.add("hidden");
+      }
+    });
+
     document.getElementById("btn-save-card").addEventListener("click", async () => {
       const btn = document.getElementById("btn-save-card");
       const cardEl = document.getElementById("result-card");
@@ -1521,7 +1581,7 @@
       }
 
       btn.disabled = true;
-      btn.textContent = "正在生成小窩氣場卡⋯";
+      btn.textContent = "正在生成小窩精靈卡⋯";
 
       try {
         const canvas = await html2canvas(cardEl, {
@@ -1529,11 +1589,27 @@
           backgroundColor: "#F6EFE6",
           useCORS: true
         });
-        const link = document.createElement("a");
-        link.download = "我的小窩氣場卡.png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-        btn.textContent = "已儲存！快傳給朋友看看 ♡";
+
+        const dataUrl = canvas.toDataURL("image/png");
+
+        // Trigger file download (append to body for reliable browser support)
+        canvas.toBlob((blob) => {
+          if (blob) {
+            const blobUrl = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = blobUrl;
+            link.download = "我的小窩精靈卡.png";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+          }
+        }, "image/png");
+
+        // Also show preview modal so LINE/Safari/mobile users can always long-press to save
+        document.getElementById("save-modal-img").src = dataUrl;
+        document.getElementById("save-modal").classList.remove("hidden");
+        btn.textContent = "已生成！可長按圖片或查看下載 ♡";
       } catch (err) {
         btn.textContent = "請直接手機截圖保存 ♡";
       } finally {
