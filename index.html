@@ -204,16 +204,24 @@
     }
 
     .hero-illustration {
-      width: 112px;
-      height: 112px;
+      width: 132px;
+      height: 132px;
       margin: 4px auto 20px;
-      background: var(--surface-soft);
+      background: #F5F0EE;
       border: 1px solid var(--beige-line);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      overflow: hidden;
+    }
+
+    .hero-illustration img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
 
     .hero-illustration::after {
@@ -368,11 +376,21 @@
     }
 
     .companion-svg-box {
-      width: 56px;
-      height: 56px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--beige-line);
+      background: #F5F0EE;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .companion-svg-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .companion-name {
@@ -461,18 +479,49 @@
       margin-bottom: 12px;
     }
 
+    .result-portrait-wrap {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      margin: 0 auto 14px;
+    }
+
     .result-companion-frame {
-      width: 118px;
-      height: 118px;
-      margin: 0 auto 12px;
-      background: var(--surface);
-      border: 1px solid var(--theme-main);
-      border-radius: 50%;
+      width: 152px;
+      height: 152px;
+      background: #F5F0EE;
+      border: 1.5px solid var(--theme-main);
+      border-radius: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 6px 18px rgba(150, 130, 120, 0.1);
       overflow: hidden;
+    }
+
+    .result-companion-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .result-animal-badge {
+      position: absolute;
+      right: -8px;
+      bottom: -8px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #F5F0EE;
+      border: 2px solid #FFFDF9;
+      box-shadow: 0 4px 12px rgba(120, 100, 84, 0.15);
+      overflow: hidden;
+    }
+
+    .result-animal-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .result-style-name {
@@ -613,16 +662,17 @@
     }
 
     .roommate-avatar {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      background: var(--surface);
+      width: 50px;
+      height: 50px;
+      min-width: 50px;
+      background: #F5F0EE;
       border: 1px solid var(--theme-main);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-top: 2px;
+      overflow: hidden;
     }
 
     .roommate-avatar.clash {
@@ -630,9 +680,10 @@
       opacity: 0.85;
     }
 
-    .roommate-avatar svg {
-      width: 36px;
-      height: 36px;
+    .roommate-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .result-tags {
@@ -726,12 +777,7 @@
         <div class="eyebrow">Home Sweet Home</div>
 
         <div class="hero-illustration" aria-hidden="true">
-          <svg width="58" height="58" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 30L32 12L54 30" />
-            <path d="M16 26V50C16 51.1 16.9 52 18 52H46C47.1 52 48 51.1 48 50V26" />
-            <path d="M27 52V38C27 36.3 28.3 35 30 35H34C35.7 35 37 36.3 37 38V52" />
-            <path d="M32 25.5C32 25.5 28 22.8 28 20.4C28 19.1 29 18.2 30.2 18.2C31 18.2 31.7 18.7 32 19.4C32.3 18.7 33 18.2 33.8 18.2C35 18.2 36 19.1 36 20.4C36 22.8 32 25.5 32 25.5Z" fill="#E8C2C2" stroke="#C99696" stroke-width="1.2" />
-          </svg>
+          <img src="./assets/welcome_home.jpg" alt="溫馨小窩插畫" />
         </div>
 
         <h1 class="title-main">小窩氛圍與守護小夥伴</h1>
@@ -769,7 +815,7 @@
           </svg>
         </div>
         <p class="loading-title">正在感應你的小窩氣場⋯</p>
-        <p class="loading-sub">守護小夥伴正在為你繪製專屬形象與分析報告</p>
+        <p class="loading-sub">守護小夥伴正在佈置專屬你的小窩角落</p>
       </div>
     </section>
 
@@ -778,7 +824,10 @@
       <div class="result-card-inner" id="result-card">
         <div class="result-badge">NEW HOME STYLE CARD</div>
 
-        <div class="result-companion-frame" id="result-svg-box" aria-hidden="true"></div>
+        <div class="result-portrait-wrap" aria-hidden="true">
+          <div class="result-companion-frame" id="result-svg-box"></div>
+          <div class="result-animal-badge" id="result-animal-badge"></div>
+        </div>
 
         <h2 class="result-style-name" id="result-title">奶油系溫柔料理家</h2>
         <div class="result-style-en" id="result-style-en">Warm Cream Ritualist</div>
@@ -831,100 +880,37 @@
   </main>
 
   <script>
-    // Minimalist Line-Art SVGs for 6 Companion Animals
+    // Hand-painted gouache illustrations for 6 Companion Animals
     const COMPANION_SVGS = {
       CAT: {
         name: "粉灰小貓咪",
         sub: "慵懶療癒",
-        svg: `
-          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 26L15 13L26 20C28 19.3 30 19 32 19C34 19 36 19.3 38 20L49 13L46 26C48.5 29 50 32.8 50 37C50 46 42 52 32 52C22 52 14 46 14 37C14 32.8 15.5 29 18 26Z" fill="#FFFDFC"/>
-            <circle cx="25" cy="34" r="1.4" fill="#6E635F" stroke="none"/>
-            <circle cx="39" cy="34" r="1.4" fill="#6E635F" stroke="none"/>
-            <ellipse cx="21" cy="38" rx="3" ry="1.8" fill="#F0CACA" stroke="none"/>
-            <ellipse cx="43" cy="38" rx="3" ry="1.8" fill="#F0CACA" stroke="none"/>
-            <path d="M30 37L32 39L34 37" />
-            <path d="M11 35H17M11 39H17M47 35H53M47 39H53" stroke-width="1.3"/>
-          </svg>`
+        img: "./assets/animal_cat.jpg"
       },
       DOG: {
         name: "奶油小狗狗",
         sub: "暖心陪伴",
-        svg: `
-          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 24C13 24 10 30 11 36C11.5 39 14 40 16 38" fill="#F5E6E6"/>
-            <path d="M46 24C51 24 54 30 53 36C52.5 39 50 40 48 38" fill="#F5E6E6"/>
-            <path d="M17 28C17 20 23.5 16 32 16C40.5 16 47 20 47 28V37C47 45.5 40.5 51 32 51C23.5 51 17 45.5 17 37V28Z" fill="#FFFDFC"/>
-            <circle cx="25.5" cy="32" r="1.5" fill="#6E635F" stroke="none"/>
-            <circle cx="38.5" cy="32" r="1.5" fill="#6E635F" stroke="none"/>
-            <ellipse cx="21.5" cy="36.5" rx="2.8" ry="1.6" fill="#F0CACA" stroke="none"/>
-            <ellipse cx="42.5" cy="36.5" rx="2.8" ry="1.6" fill="#F0CACA" stroke="none"/>
-            <ellipse cx="32" cy="36.5" rx="2.4" ry="1.6" fill="#6E635F" stroke="none"/>
-            <path d="M29 40.5C30 42 31.5 42 32 40.5C32.5 42 34 42 35 40.5" />
-          </svg>`
+        img: "./assets/animal_dog.jpg"
       },
       PARROT: {
         name: "粉嫩小鸚鵡",
         sub: "元氣可愛",
-        svg: `
-          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M29 16C29 12 33 10 35 13C36.5 11 39 12.5 38 16" />
-            <path d="M20 35C20 23 25 16 33 16C41 16 45 23 45 34C45 43 39 50 32 50C25 50 20 44 20 35Z" fill="#FFFDFC"/>
-            <circle cx="28" cy="28" r="1.5" fill="#6E635F" stroke="none"/>
-            <circle cx="38" cy="28" r="1.5" fill="#6E635F" stroke="none"/>
-            <ellipse cx="24" cy="32" rx="2.8" ry="1.8" fill="#F0CACA" stroke="none"/>
-            <ellipse cx="41" cy="32" rx="2.8" ry="1.8" fill="#F0CACA" stroke="none"/>
-            <path d="M31 29.5C31 28.5 34 28.5 34 29.5C34 31.5 32.5 33.5 32.5 33.5C32.5 33.5 31 31.5 31 29.5Z" fill="#E8C2C2" stroke="#6E635F" stroke-width="1.3"/>
-            <path d="M22 37C25 36 27 40 25 45" />
-            <path d="M28 50V54M36 50V54" />
-          </svg>`
+        img: "./assets/animal_parrot.jpg"
       },
       RABBIT: {
         name: "軟萌垂耳兔",
         sub: "溫柔敏感",
-        svg: `
-          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 25C15 26 12 36 14 43C15.5 46 19 45 20 41" fill="#F5E6E6"/>
-            <path d="M42 25C49 26 52 36 50 43C48.5 46 45 45 44 41" fill="#F5E6E6"/>
-            <path d="M19 32C19 23 24.5 18 32 18C39.5 18 45 23 45 32C45 42 39.5 48 32 48C24.5 48 19 42 19 32Z" fill="#FFFDFC"/>
-            <circle cx="26.5" cy="32" r="1.4" fill="#6E635F" stroke="none"/>
-            <circle cx="37.5" cy="32" r="1.4" fill="#6E635F" stroke="none"/>
-            <ellipse cx="23" cy="36" rx="2.6" ry="1.6" fill="#F0CACA" stroke="none"/>
-            <ellipse cx="41" cy="36" rx="2.6" ry="1.6" fill="#F0CACA" stroke="none"/>
-            <path d="M30 35.5L32 37L34 35.5M32 37V39" />
-          </svg>`
+        img: "./assets/animal_rabbit.jpg"
       },
       CAPYBARA: {
         name: "佛系水豚君",
         sub: "情緒穩定",
-        svg: `
-          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="32" cy="14" r="3.5" fill="#E9F0EA" stroke="#7E9A82" stroke-width="1.3"/>
-            <path d="M32 10.5V8.5" stroke="#7E9A82" stroke-width="1.3"/>
-            <path d="M20 23C19 19 22 17 24 20" />
-            <path d="M44 23C45 19 42 17 40 20" />
-            <path d="M16 34C16 23 23 18 32 18C41 18 48 23 48 34C48 44 41.5 49 32 49C22.5 49 16 44 16 34Z" fill="#FFFDFC"/>
-            <path d="M23 30H27M37 30H41" />
-            <ellipse cx="21.5" cy="35" rx="2.8" ry="1.6" fill="#F0CACA" stroke="none"/>
-            <ellipse cx="42.5" cy="35" rx="2.8" ry="1.6" fill="#F0CACA" stroke="none"/>
-            <path d="M29 36C29 34 35 34 35 36C35 38.5 32 40 32 40C32 40 29 38.5 29 36Z" fill="#EFE6DB" stroke="#6E635F" stroke-width="1.3"/>
-            <path d="M32 40V42.5" />
-          </svg>`
+        img: "./assets/animal_capybara.jpg"
       },
       HAMSTER: {
         name: "暖陽小倉鼠",
         sub: "細膩囤貨",
-        svg: `
-          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="20" cy="21" r="4.5" fill="#E7EFF4"/>
-            <circle cx="44" cy="21" r="4.5" fill="#E7EFF4"/>
-            <path d="M16 35C16 24 22.5 19 32 19C41.5 19 48 24 48 35C48 44.5 41.5 49 32 49C22.5 49 16 44.5 16 35Z" fill="#FFFDFC"/>
-            <circle cx="26" cy="31" r="1.5" fill="#6E635F" stroke="none"/>
-            <circle cx="38" cy="31" r="1.5" fill="#6E635F" stroke="none"/>
-            <circle cx="22.5" cy="36" r="3.4" fill="#F3CACA" stroke="none"/>
-            <circle cx="41.5" cy="36" r="3.4" fill="#F3CACA" stroke="none"/>
-            <path d="M30 34.5C30.8 35.8 31.6 35.8 32 34.8C32.4 35.8 33.2 35.8 34 34.5" />
-          </svg>`
+        img: "./assets/animal_hamster.jpg"
       }
     };
 
@@ -1266,7 +1252,7 @@
           const isSelected = answers.companion === key;
           html += `
             <button type="button" class="option-btn companion-btn ${isSelected ? "selected" : ""}" data-companion="${key}" role="radio" aria-checked="${isSelected}">
-              <div class="companion-svg-box">${item.svg}</div>
+              <div class="companion-svg-box"><img src="${item.img}" alt="${item.name}" /></div>
               <span class="companion-name">${item.name.replace(/粉灰|奶油|粉嫩|軟萌|佛系|暖陽/, "")}</span>
               <span class="companion-sub">${item.sub}</span>
             </button>
@@ -1355,115 +1341,23 @@
       }
     }
 
-    function buildPortraitSVG(profileKey, companionKey, theme) {
-      const outfitConfig = {
-        A: {
-          desc: "穿著暖奶油圍裙、手裡捧著熱呼呼小杯子的溫柔料理家",
-          accessory: `<path d="M29 66V86H55V66" fill="#FFFDF9" stroke="#6E635F" stroke-width="1.3"/><path d="M62 72H68C70 72 70 77 68 77H62" stroke="#6E635F" stroke-width="1.3"/><rect x="57" y="70" width="6" height="9" rx="1.5" fill="#FFFDF9" stroke="#6E635F" stroke-width="1.3"/><path d="M59 67C59 65 60.5 65 60.5 63.5" stroke="#B7A9A1" stroke-width="1.1"/>`
-        },
-        B: {
-          desc: "穿著靜謐天藍高領毛衣、散發清爽俐落氣息的極簡生活家",
-          accessory: `<path d="M35 58H49V63H35Z" fill="${theme.main}" stroke="#6E635F" stroke-width="1.3"/>`
-        },
-        C: {
-          desc: "別著乾燥玫瑰粉小髮夾、帶著溫柔微笑的質感收藏家",
-          accessory: `<path d="M52 33L56 31V35L52 33ZM52 33L48 31V35L52 33Z" fill="${theme.main}" stroke="#6E635F" stroke-width="1.1"/>`
-        },
-        D: {
-          desc: "戴著文青圓框眼鏡、穿著鼠尾草綠針織背心的浪漫夢想家",
-          accessory: `<circle cx="36.5" cy="43" r="4.2" fill="none" stroke="#6E635F" stroke-width="1.2"/><circle cx="47.5" cy="43" r="4.2" fill="none" stroke="#6E635F" stroke-width="1.2"/><path d="M40.7 43H43.3" stroke="#6E635F" stroke-width="1.2"/>`
-        },
-        E: {
-          desc: "圍著暖奶茶色柔軟圍巾、散發沉穩安心感的溫柔守護者",
-          accessory: `<path d="M29 59C34 64 50 64 55 59C57 62 56 67 52 68H32C28 67 27 62 29 59Z" fill="${theme.main}" stroke="#6E635F" stroke-width="1.3"/><path d="M46 67V76H52V66" fill="${theme.soft}" stroke="#6E635F" stroke-width="1.3"/>`
-        }
+    const RESULT_ILLUSTRATIONS = {
+      A: { img: "./assets/result_A.jpg", desc: "穿著暖奶油圍裙、捧著熱呼呼小杯子的溫柔料理家" },
+      B: { img: "./assets/result_B.jpg", desc: "穿著靜謐天藍毛衣、待在陽光窗邊的極簡生活家" },
+      C: { img: "./assets/result_C.jpg", desc: "穿著乾燥玫瑰粉針織衫、被花草與香氛包圍的質感收藏家" },
+      D: { img: "./assets/result_D.jpg", desc: "戴著圓框眼鏡、在鼠尾草綠植栽旁收集好運的文青夢想家" },
+      E: { img: "./assets/result_E.jpg", desc: "圍著暖奶茶色圍巾、在柔光小夜燈旁的溫柔守護者" }
+    };
+
+    function getResultIllustration(profileKey, companionKey) {
+      const item = RESULT_ILLUSTRATIONS[profileKey] || RESULT_ILLUSTRATIONS.C;
+      const animal = COMPANION_SVGS[companionKey] || COMPANION_SVGS.CAT;
+      return {
+        mainImg: item.img,
+        animalImg: animal.img,
+        animalName: animal.name,
+        caption: `${item.desc} × ${animal.name}`
       };
-
-      const miniAnimals = {
-        CAT: `
-          <g transform="translate(60, 44)">
-            <path d="M5 10L3 2L10 6C12 5.5 14 5.5 16 6L23 2L21 10C23 12 24 15 24 18C24 23 19 27 13 27C7 27 2 23 2 18C2 15 3 12 5 10Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
-            <circle cx="9.5" cy="15.5" r="1.1" fill="#6E635F"/>
-            <circle cx="16.5" cy="15.5" r="1.1" fill="#6E635F"/>
-            <ellipse cx="7" cy="18" rx="1.8" ry="1.1" fill="#F0CACA"/>
-            <ellipse cx="19" cy="18" rx="1.8" ry="1.1" fill="#F0CACA"/>
-            <path d="M11.5 17.5L13 18.8L14.5 17.5" stroke="#6E635F" stroke-width="1.2"/>
-          </g>`,
-        DOG: `
-          <g transform="translate(60, 44)">
-            <path d="M5 10C2 10 0 14 1 18C1.5 20 3 20 4 19" fill="${theme.soft}" stroke="#6E635F" stroke-width="1.3"/>
-            <path d="M21 10C24 10 26 14 25 18C24.5 20 23 20 22 19" fill="${theme.soft}" stroke="#6E635F" stroke-width="1.3"/>
-            <path d="M4 13C4 7 8 5 13 5C18 5 22 7 22 13V18C22 23 18 27 13 27C8 27 4 23 4 18V13Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
-            <circle cx="9.5" cy="14.5" r="1.1" fill="#6E635F"/>
-            <circle cx="16.5" cy="14.5" r="1.1" fill="#6E635F"/>
-            <ellipse cx="13" cy="17.5" rx="1.6" ry="1.1" fill="#6E635F"/>
-            <ellipse cx="7.5" cy="17.5" rx="1.6" ry="1" fill="#F0CACA"/>
-            <ellipse cx="18.5" cy="17.5" rx="1.6" ry="1" fill="#F0CACA"/>
-          </g>`,
-        PARROT: `
-          <g transform="translate(61, 41)">
-            <path d="M11 6C11 3 14 2 15 4C16 3 17.5 4 17 6" stroke="#6E635F" stroke-width="1.3"/>
-            <path d="M5 18C5 10 8.5 6 13.5 6C18.5 6 22 10 22 18C22 24 18 28 13.5 28C9 28 5 24 5 18Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
-            <circle cx="10.5" cy="14" r="1.1" fill="#6E635F"/>
-            <circle cx="16.5" cy="14" r="1.1" fill="#6E635F"/>
-            <circle cx="8.5" cy="16.8" r="1.8" fill="#F0CACA"/>
-            <circle cx="18.5" cy="16.8" r="1.8" fill="#F0CACA"/>
-            <path d="M12.5 15.5C12.5 14.8 14.5 14.8 14.5 15.5C14.5 16.8 13.5 18 13.5 18C13.5 18 12.5 16.8 12.5 15.5Z" fill="#E8C2C2" stroke="#6E635F" stroke-width="1.1"/>
-          </g>`,
-        RABBIT: `
-          <g transform="translate(60, 44)">
-            <path d="M6 10C2 11 0 17 1.5 22C2.5 23.5 4.5 23 5 20.5" fill="#F5E6E6" stroke="#6E635F" stroke-width="1.3"/>
-            <path d="M20 10C24 11 26 17 24.5 22C23.5 23.5 21.5 23 21 20.5" fill="#F5E6E6" stroke="#6E635F" stroke-width="1.3"/>
-            <path d="M4 15C4 9 8 6 13 6C18 6 22 9 22 15C22 22 18 26 13 26C8 26 4 22 4 15Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
-            <circle cx="9.5" cy="15" r="1.1" fill="#6E635F"/>
-            <circle cx="16.5" cy="15" r="1.1" fill="#6E635F"/>
-            <ellipse cx="7.5" cy="17.8" rx="1.6" ry="1" fill="#F0CACA"/>
-            <ellipse cx="18.5" cy="17.8" rx="1.6" ry="1" fill="#F0CACA"/>
-            <path d="M12 17.2L13 18.2L14 17.2" stroke="#6E635F" stroke-width="1.1"/>
-          </g>`,
-        CAPYBARA: `
-          <g transform="translate(60, 44)">
-            <circle cx="13" cy="5" r="2.2" fill="#E9F0EA" stroke="#7E9A82" stroke-width="1.1"/>
-            <path d="M3 16C3 9 7.5 7 13 7C18.5 7 23 9 23 16C23 22.5 19 26 13 26C7 26 3 22.5 3 16Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
-            <path d="M8 14H10.5M15.5 14H18" stroke="#6E635F" stroke-width="1.3"/>
-            <ellipse cx="7" cy="17" rx="1.7" ry="1" fill="#F0CACA"/>
-            <ellipse cx="19" cy="17" rx="1.7" ry="1" fill="#F0CACA"/>
-            <path d="M11 17.5C11 16.3 15 16.3 15 17.5C15 19 13 20 13 20C13 20 11 19 11 17.5Z" fill="#EFE6DB" stroke="#6E635F" stroke-width="1.1"/>
-          </g>`,
-        HAMSTER: `
-          <g transform="translate(60, 44)">
-            <circle cx="6" cy="8" r="2.8" fill="#E7EFF4" stroke="#6E635F" stroke-width="1.3"/>
-            <circle cx="20" cy="8" r="2.8" fill="#E7EFF4" stroke="#6E635F" stroke-width="1.3"/>
-            <path d="M3 16C3 9.5 7 7 13 7C19 7 23 9.5 23 16C23 22.5 19 26 13 26C7 26 3 22.5 3 16Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
-            <circle cx="9.5" cy="14.5" r="1.1" fill="#6E635F"/>
-            <circle cx="16.5" cy="14.5" r="1.1" fill="#6E635F"/>
-            <circle cx="7.5" cy="17.8" r="2" fill="#F3CACA"/>
-            <circle cx="18.5" cy="17.8" r="2" fill="#F3CACA"/>
-            <path d="M11.8 17C12.3 17.8 12.8 17.8 13 17.2C13.2 17.8 13.7 17.8 14.2 17" stroke="#6E635F" stroke-width="1.1"/>
-          </g>`
-      };
-
-      const cfg = outfitConfig[profileKey] || outfitConfig.C;
-      const svg = `
-        <svg width="104" height="104" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="48" cy="50" r="40" fill="${theme.soft}" />
-          <path d="M25 46C24 27 32 20 42 20C52 20 60 27 59 46C59 54 57 59 54 61H30C27 59 25 54 25 46Z" fill="#EFE6DC" stroke="#6E635F" stroke-width="1.5"/>
-          <path d="M22 86C23 68 30 61 42 61C54 61 61 68 62 86" fill="${theme.soft}" stroke="#6E635F" stroke-width="1.5"/>
-          <path d="M24 86C25 71 31 64 42 64C53 64 59 71 60 86" fill="${theme.main}" opacity="0.55"/>
-          <path d="M38 56V62C38 64 46 64 46 62V56" fill="#FFFDF9" stroke="#6E635F" stroke-width="1.4"/>
-          <path d="M29 41C29 31 34 26 42 26C50 26 55 31 55 41C55 50.5 49.5 57 42 57C34.5 57 29 50.5 29 41Z" fill="#FFFDF9" stroke="#6E635F" stroke-width="1.5"/>
-          <path d="M29 38C32 31 37 29 42 32C46 29 52 31 55 38" fill="#EFE6DC" stroke="#6E635F" stroke-width="1.4"/>
-          <circle cx="36.5" cy="43" r="1.5" fill="#6E635F"/>
-          <circle cx="47.5" cy="43" r="1.5" fill="#6E635F"/>
-          <ellipse cx="33.5" cy="46.8" rx="2.8" ry="1.6" fill="#F3CACA"/>
-          <ellipse cx="50.5" cy="46.8" rx="2.8" ry="1.6" fill="#F3CACA"/>
-          <path d="M39.5 48.5C40.8 50 43.2 50 44.5 48.5" stroke="#6E635F" stroke-width="1.35"/>
-          ${cfg.accessory}
-          ${miniAnimals[companionKey] || miniAnimals.CAT}
-        </svg>
-      `;
-
-      return { svg, caption: cfg.desc };
     }
 
     function advanceStep() {
@@ -1543,19 +1437,20 @@
       const bText = bgmSnippets[answers.bgm ?? 1];
       const snapshotText = `你最享受在「${tText}」，搭配著${bText}，用「${rText}」的方式替自己充飽電——這就是專屬於你的小窩幸福節奏。`;
 
-      const portrait = buildPortraitSVG(top1, companionKey, profile.theme);
-      document.getElementById("result-svg-box").innerHTML = portrait.svg;
+      const portrait = getResultIllustration(top1, companionKey);
+      document.getElementById("result-svg-box").innerHTML = `<img src="${portrait.mainImg}" alt="${profile.title}" />`;
+      document.getElementById("result-animal-badge").innerHTML = `<img src="${portrait.animalImg}" alt="${portrait.animalName}" />`;
       document.getElementById("result-title").textContent = profile.title;
       document.getElementById("result-style-en").textContent = profile.en;
       document.getElementById("result-companion-note").textContent = `守護小夥伴：${companion.name} × 療癒契合中`;
-      document.getElementById("result-portrait-caption").textContent = `形象素描：${portrait.caption}`;
+      document.getElementById("result-portrait-caption").textContent = `專屬小窩印象：${portrait.caption}`;
       document.getElementById("result-desc").textContent = profile.desc;
       document.getElementById("result-snapshot").textContent = snapshotText;
       document.getElementById("result-roommate-label").textContent = `✦ 最佳室友小夥伴：${roommateMatch.partnerName}`;
-      document.getElementById("result-roommate-avatar").innerHTML = COMPANION_SVGS[roommateMatch.partnerKey].svg;
+      document.getElementById("result-roommate-avatar").innerHTML = `<img src="${COMPANION_SVGS[roommateMatch.partnerKey].img}" alt="${roommateMatch.partnerName}" />`;
       document.getElementById("result-roommate").textContent = roommateMatch.desc;
       document.getElementById("result-clash-label").textContent = `✦ 需磨合的室友小夥伴：${roommateMatch.clashName}`;
-      document.getElementById("result-clash-avatar").innerHTML = COMPANION_SVGS[roommateMatch.clashKey].svg;
+      document.getElementById("result-clash-avatar").innerHTML = `<img src="${COMPANION_SVGS[roommateMatch.clashKey].img}" alt="${roommateMatch.clashName}" />`;
       document.getElementById("result-clash").textContent = roommateMatch.clashDesc;
       document.getElementById("result-advice").textContent = profile.advice;
 
