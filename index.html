@@ -787,7 +787,7 @@
           ˚₊‧꒰ა(⸝⸝˙ᵕ˙⸝⸝)໒꒱ ‧₊˚♡
         </p>
 
-        <button type="button" id="btn-start" class="btn-primary">開始測驗</button>
+        <button type="button" id="btn-start" class="btn-primary">探索小窩</button>
       </div>
     </section>
 
@@ -814,24 +814,24 @@
             <path d="M32 39C32 39 26.5 35.2 26.5 31.8C26.5 30 27.9 28.8 29.6 28.8C30.7 28.8 31.6 29.4 32 30.3C32.4 29.4 33.3 28.8 34.4 28.8C36.1 28.8 37.5 30 37.5 31.8C37.5 35.2 32 39 32 39Z" fill="#E8C2C2" stroke="#C59392" stroke-width="1.3" />
           </svg>
         </div>
-        <p class="loading-title">正在感應你的小窩氣場⋯</p>
-        <p class="loading-sub">守護小夥伴正在佈置專屬你的小窩角落</p>
+        <p class="loading-title">正在感應你的小窩精靈屬性⋯</p>
+        <p class="loading-sub">守護小夥伴正在幫你解鎖專屬居家魔法</p>
       </div>
     </section>
 
     <!-- Screen 3: Result -->
     <section id="screen-result" class="card hidden" aria-label="測驗結果">
       <div class="result-card-inner" id="result-card">
-        <div class="result-badge">NEW HOME STYLE CARD</div>
+        <div class="result-badge">HOME SPIRIT CARD</div>
 
         <div class="result-portrait-wrap" aria-hidden="true">
           <div class="result-companion-frame" id="result-svg-box"></div>
           <div class="result-animal-badge" id="result-animal-badge"></div>
         </div>
 
-        <h2 class="result-style-name" id="result-title">奶油系溫柔料理家</h2>
-        <div class="result-style-en" id="result-style-en">Warm Cream Ritualist</div>
-        <div class="result-companion-note" id="result-companion-note">守護小夥伴：粉灰小貓咪 × 療癒契合中</div>
+        <h2 class="result-style-name" id="result-title">奶油系食光精靈</h2>
+        <div class="result-style-en" id="result-style-en">Warm Cream Kitchen Spirit</div>
+        <div class="result-companion-note" id="result-companion-note">守護小夥伴：貓 × 魔法共鳴中</div>
         <p class="portrait-caption" id="result-portrait-caption"></p>
 
         <div class="aura-stats" id="aura-stats"></div>
@@ -839,8 +839,10 @@
         <div class="fortune-grid" id="fortune-grid"></div>
 
         <div class="analysis-box">
-          <div class="analysis-label">✦ 你的小窩人格解析</div>
+          <div class="analysis-label">✦ 你是哪一種小窩精靈</div>
           <p class="result-desc" id="result-desc"></p>
+          <div class="analysis-label" id="result-magic-label">✦ 你的專屬居家魔法</div>
+          <p class="result-desc" id="result-magic"></p>
           <div class="analysis-label">✦ 你的日常小窩切片</div>
           <p class="result-desc" id="result-snapshot"></p>
 
@@ -856,7 +858,7 @@
             <p class="result-desc" id="result-clash" style="margin-bottom:0;"></p>
           </div>
 
-          <div class="analysis-label">✦ 給你的日常小靈感</div>
+          <div class="analysis-label">✦ 給小窩精靈的日常靈感</div>
           <p class="result-desc" id="result-advice"></p>
         </div>
 
@@ -922,79 +924,89 @@
     // E: 迷你噴霧滅火器
     const STYLE_PROFILES = {
       A: {
-        title: "奶油系溫柔料理家",
-        en: "Warm Cream Ritualist",
+        title: "奶油系食光精靈",
+        en: "Warm Cream Kitchen Spirit",
         theme: { soft: "#F6ECE0", main: "#DEC2A4", deep: "#9B7653" },
         fortune: "食慾與幸福感雙倍上升",
         luckyColor: "燕麥奶白 × 焦糖杏",
-        desc: "你對「家」的想像，總是連著一點暖呼呼的溫度與剛剛好的煙火氣。即使只是自己一個人的夜晚，只要能為自己準備一點熱騰騰的小食物，就能把平凡的一天過成值得收藏的日子。",
-        advice: "你的空間適合保留一處充滿溫度的「小小飲食角落」，搭配奶油白或柔霧感的器皿與工具，會讓你在忙碌之餘，最快找回被照顧的幸福感。",
+        magicName: "暖呼呼食癒魔法",
+        magicDesc: "只要你待在空間裡，就能施展把平凡食材變成暖心料理的魔法！哪怕只是一人份的簡單宵夜，也能替自己和身邊的人召喚出被照顧的幸福感。",
+        desc: "你是一隻對「溫度與煙火氣」特別有感應的奶油系精靈。你的快樂很純粹，只要空間裡飄著一點熱騰騰的食物香氣，就能把忙碌的一天瞬間治癒。",
+        advice: "你的小窩適合保留一處充滿溫度的「小小飲食角落」，搭配奶油白或柔霧感的器皿與小工具，讓你的食癒魔法隨時都能發動。",
         stats: [
-          { label: "暖心儀式感", val: 94 },
+          { label: "食癒魔法力", val: 94 },
           { label: "生活治癒力", val: 88 },
           { label: "空間清爽度", val: 79 }
         ],
-        tags: ["#暖心儀式感", "#奶油質感", "#居家小確幸"]
+        tags: ["#暖心食癒魔法", "#奶油系精靈", "#居家小確幸"]
       },
       B: {
-        title: "清爽系極簡生活家",
-        en: "Airy Minimalist",
+        title: "天藍系微風精靈",
+        en: "Airy Breeze Spirit",
         theme: { soft: "#E7EFF4", main: "#BACEDB", deep: "#6B8B9E" },
         fortune: "雜訊清空・好運順流中",
         luckyColor: "靜謐天藍 × 奶油白",
-        desc: "你是那種「只要環境乾乾淨淨，心就會瞬間安靜下來」的人。對你來說，空間裡的留白與秩序感非常重要，不喜歡被太多雜物綁架，俐落順手的生活節奏最讓你感到自由。",
-        advice: "在挑選居家小物時，線條簡約、低飽和粉灰或米白色系、能「順手維持清爽」的單品最能收服你，讓家隨時保持剛整理好的呼吸感。",
+        magicName: "空間淨空魔法",
+        magicDesc: "你擁有像一陣微風吹過般、讓灰塵與煩躁瞬間消失的淨空魔法！只要空間回到乾乾淨淨、有條理的狀態，你的能量條就會立刻回滿。",
+        desc: "你是一隻嚮往留白與呼吸感的天藍系精靈。不喜歡被太多雜物綁架，俐落順手、視線所及都清爽有序的生活節奏，最能讓你感到自由。",
+        advice: "在挑選居家小物時，線條簡約、低飽和粉灰或米白色系、能「順手施展清爽魔法」的單品最符合你的精靈頻率。",
         stats: [
-          { label: "空間清爽度", val: 95 },
+          { label: "淨空魔法力", val: 95 },
           { label: "極簡秩序感", val: 90 },
           { label: "暖心儀式感", val: 80 }
         ],
-        tags: ["#極簡留白", "#順手整理", "#清爽呼吸感"]
+        tags: ["#空間淨空魔法", "#微風系精靈", "#清爽呼吸感"]
       },
       C: {
-        title: "療癒系質感收藏家",
-        en: "Soft Aesthetic Curator",
+        title: "玫瑰粉香氣精靈",
+        en: "Soft Scent & Detail Spirit",
         theme: { soft: "#F6E7E7", main: "#E3C1C0", deep: "#B57E7D" },
         fortune: "細節控的小確幸大爆發",
         luckyColor: "乾燥玫瑰粉 × 柔米白",
-        desc: "你擁有把「日常瑣事」變成「可愛風景」的超能力！對細節與氣味特別敏銳，就算只是整理桌面或打掃空間，只要身邊出現喜歡的小設計與溫柔氣息，心情就會立刻亮起來。",
-        advice: "別委屈自己用長得太冰冷的日用品！把身邊的小工具換成帶點可愛巧思或淡淡香氣的款式，能讓你的日常幸福感直接翻倍。",
+        magicName: "日常可愛化魔法",
+        magicDesc: "你擁有把「無聊日常」瞬間變成「可愛風景」的神奇魔法！就算只是整理桌面或清潔空間，只要加上喜歡的小設計與溫柔香氣，心情就會立刻亮起來。",
+        desc: "你是一隻對細節、色彩與氣味都極度敏銳的玫瑰粉精靈，擅長在生活縫隙裡替自己製造小驚喜，把日子過得香香又可愛。",
+        advice: "別委屈自己用長得太冰冷的日用品！把身邊的小工具換成帶點可愛巧思或淡淡香氣的款式，就能讓你的可愛化魔法威力加倍。",
         stats: [
-          { label: "細節美感力", val: 94 },
+          { label: "可愛魔法力", val: 94 },
           { label: "生活治癒力", val: 91 },
           { label: "空間清爽度", val: 84 }
         ],
-        tags: ["#可愛即正義", "#細節控", "#質感日常"]
+        tags: ["#日常可愛化魔法", "#香氣系精靈", "#質感日常"]
       },
       D: {
-        title: "文青系開運小宇宙",
-        en: "Cozy Corner Dreamer",
+        title: "鼠尾草好運精靈",
+        en: "Lucky Corner Spirit",
         theme: { soft: "#E9F0EA", main: "#BDD0BF", deep: "#6E8D72" },
         fortune: "貴人與好運悄悄靠近中",
         luckyColor: "鼠尾草草綠 × 柔奶茶",
-        desc: "你的小窩就像一座只屬於自己的微型美術館。你很重視空間裡的「一眼心動」，喜歡在窗邊、書桌或玄關擺上耐看的小擺飾，讓每次回家都像走進一個溫柔的小宇宙。",
-        advice: "挑東西時比起單純的機能，你更在意它能不能融入空間的整體氛圍。帶點手作溫度或開運寓意的小擺件，最能替你的角落加分。",
+        magicName: "角落招福魔法",
+        magicDesc: "你擁有讓小窩角落「自動吸引好運」的招福魔法！只要把喜歡的小擺飾放進視線裡，每次回到房間看到微笑一下，好運氣就會悄悄靠近。",
+        desc: "你是一隻把空間當成微型美術館的鼠尾草系精靈，很重視生活裡的「一眼心動」，懂得用可愛小物件替自己打造專屬的開運小宇宙。",
+        advice: "挑東西時比起單純的機能，你更在意它能不能替空間帶來好心情。帶點手作溫度或開運寓意的小擺件，最能啟動你的招福魔法。",
         stats: [
-          { label: "角落氛圍感", val: 96 },
+          { label: "招福魔法力", val: 96 },
           { label: "生活治癒力", val: 89 },
           { label: "暖心儀式感", val: 83 }
         ],
-        tags: ["#軟裝美學", "#文青角落", "#好運集氣中"]
+        tags: ["#角落招福魔法", "#好運系精靈", "#文青角落"]
       },
       E: {
-        title: "安心系溫柔守護派",
-        en: "Serene Sanctuary Keeper",
+        title: "暖奶茶守護精靈",
+        en: "Serene Sanctuary Spirit",
         theme: { soft: "#EFEAE4", main: "#CBBFB3", deep: "#7D6F64" },
         fortune: "平靜安穩・能量滿格期",
         luckyColor: "暖奶茶灰 × 燕麥白",
-        desc: "外柔內剛的你，把家當成全世界最需要放鬆的避風港。你喜歡低調、耐看、一切都在掌握中的踏實感，比起華麗的裝飾，那份「隨時都安全又自在」的底氣更讓你心安。",
-        advice: "極簡霧面、不張揚卻在關鍵時刻很可靠的設計最符合你的氣場。替空間多留一點秩序與防護感，會讓你待在家時睡得特別安穩。",
+        magicName: "安心結界魔法",
+        magicDesc: "你擁有替整個小窩張開「溫柔保護罩」的安心結界魔法！外柔內剛的你，最擅長讓待在這個空間裡的人感到踏實、安全又徹底放鬆。",
+        desc: "你是一隻把家當成避風港的暖奶茶系精靈。比起華麗的裝飾，低調耐看、一切都在掌握之中的安穩底氣，才是最讓你心安的力量。",
+        advice: "極簡霧面、不張揚卻在關鍵時刻很可靠的設計最符合你的精靈氣場，替空間多留一點防護與秩序感，會讓你睡得特別香甜。",
         stats: [
-          { label: "安心守護力", val: 96 },
+          { label: "守護魔法力", val: 96 },
           { label: "極簡秩序感", val: 89 },
           { label: "角落氛圍感", val: 82 }
         ],
-        tags: ["#安全感滿分", "#低調質感", "#溫柔守護"]
+        tags: ["#安心結界魔法", "#守護系精靈", "#溫柔避風港"]
       }
     };
 
@@ -1442,9 +1454,11 @@
       document.getElementById("result-animal-badge").innerHTML = `<img src="${portrait.animalImg}" alt="${portrait.animalName}" />`;
       document.getElementById("result-title").textContent = profile.title;
       document.getElementById("result-style-en").textContent = profile.en;
-      document.getElementById("result-companion-note").textContent = `守護小夥伴：${companion.name} × 療癒契合中`;
-      document.getElementById("result-portrait-caption").textContent = `專屬小窩印象：${portrait.caption}`;
+      document.getElementById("result-companion-note").textContent = `守護小夥伴：${companion.name} × 魔法共鳴中`;
+      document.getElementById("result-portrait-caption").textContent = `精靈屬性：${profile.title} × ${companion.name}`;
       document.getElementById("result-desc").textContent = profile.desc;
+      document.getElementById("result-magic-label").textContent = `✦ 你的專屬居家魔法：${profile.magicName}`;
+      document.getElementById("result-magic").textContent = profile.magicDesc;
       document.getElementById("result-snapshot").textContent = snapshotText;
       document.getElementById("result-roommate-label").textContent = `✦ 最佳室友小夥伴：${roommateMatch.partnerName}`;
       document.getElementById("result-roommate-avatar").innerHTML = `<img src="${COMPANION_SVGS[roommateMatch.partnerKey].img}" alt="${roommateMatch.partnerName}" />`;
