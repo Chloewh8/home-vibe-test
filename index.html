@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>小窩氛圍與守護小夥伴</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <style>
+    :root {
+      --bg-cream: #F6EFE6;
+      --bg-beige: #EFE5D8;
+      --bg-blush: #F3E4E1;
+      --surface: #FFFDF9;
+      --surface-soft: #FAF5EE;
+      --pink-soft: #F5E5E4;
+      --pink-main: #E3C1C0;
+      --pink-deep: #C59392;
+      --sage-soft: #E9F0EA;
+      --sage-main: #BDD0BF;
+      --sage-deep: #7E9A82;
+      --sky-soft: #E7EFF4;
+      --sky-main: #BACEDB;
+      --sky-deep: #7A98AA;
+      --beige-line: #E4D8CB;
+      --beige-pill: #EFE6DB;
+      --grey-muted: #93867E;
+      --text-main: #4D433D;
+      --text-sub: #786B63;
+      --shadow-soft: 0 12px 36px rgba(120, 100, 84, 0.08);
+      --radius-card: 24px;
+      --radius-option: 16px;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 15% 12%, var(--bg-blush) 0%, transparent 45%),
+        radial-gradient(circle at 85% 88%, var(--bg-beige) 0%, transparent 55%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px;
+      min-height: 100dvh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      position: relative;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--beige-line);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      padding: 32px 24px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--beige-pill), var(--pink-main), var(--beige-line));
+    }
+
+    #screen-result::before {
+      background: linear-gradient(90deg, var(--beige-pill), var(--theme-main, var(--pink-main)), var(--beige-line));
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in,
+      .card,
+      .option-btn,
+      .btn-primary,
+      .progress-fill,
+      .loading-orb {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Loading Transition Screen */
+    .loading-wrap {
+      text-align: center;
+      padding: 48px 12px;
+    }
+
+    .loading-orb {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 22px;
+      background: var(--surface-soft);
+      border: 1px solid var(--pink-main);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: softPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(227, 193, 192, 0.45);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 12px rgba(227, 193, 192, 0);
+      }
+    }
+
+    .loading-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .loading-sub {
+      font-size: 0.84rem;
+      color: var(--grey-muted);
+      font-weight: 300;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .title-main {
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+
+    /* Welcome screen */
+    .welcome-wrap {
+      text-align: center;
+      padding: 10px 4px 4px;
+    }
+
+    .hero-illustration {
+      width: 112px;
+      height: 112px;
+      margin: 4px auto 20px;
+      background: var(--surface-soft);
+      border: 1px solid var(--beige-line);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-illustration::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px dashed var(--pink-main);
+      opacity: 0.7;
+    }
+
+    /* Progress bar */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .step-label {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--pink-deep);
+      letter-spacing: 0.06em;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--grey-muted);
+      font-size: 0.82rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-cream);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: #F0EAE6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink-main), var(--pink-deep));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-title {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .question-hint {
+      font-size: 0.82rem;
+      color: var(--grey-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .options-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-soft);
+      border: 1px solid var(--beige-line);
+      border-radius: var(--radius-option);
+      padding: 14px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--pink-main);
+      background: #FCF7F7;
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .option-btn.selected {
+      border-color: var(--pink-deep);
+      background: var(--pink-soft);
+      font-weight: 500;
+    }
+
+    .option-dot {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      border-radius: 50%;
+      border: 1.5px solid #CFC6C1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .option-btn.selected .option-dot {
+      border-color: var(--pink-deep);
+      background: var(--pink-deep);
+    }
+
+    .option-btn.selected .option-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    /* Companion 3-column card */
+    .companion-btn {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 8px 14px;
+      gap: 10px;
+    }
+
+    .companion-svg-box {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .companion-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .companion-sub {
+      font-size: 0.72rem;
+      color: var(--grey-muted);
+      font-weight: 300;
+      margin-top: -6px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      background: var(--text-main);
+      color: #FAF7F4;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #383230;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-soft {
+      margin-top: 20px;
+      background: var(--pink-deep);
+      color: #FFFFFF;
+    }
+
+    .btn-soft:hover {
+      background: #BA8484;
+    }
+
+    .btn-save {
+      margin-top: 16px;
+      background: var(--theme-deep, var(--pink-deep));
+      color: #FFFFFF;
+    }
+
+    .btn-save:hover {
+      opacity: 0.92;
+      background: var(--theme-deep, var(--pink-deep));
+    }
+
+    /* Result Card (Single Signature Color per Result) */
+    #screen-result {
+      --theme-soft: var(--pink-soft);
+      --theme-main: var(--pink-main);
+      --theme-deep: var(--pink-deep);
+    }
+
+    .result-card-inner {
+      background: var(--bg-cream);
+      border: 1px solid var(--beige-line);
+      border-radius: 20px;
+      padding: 22px 18px 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .result-badge {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      color: var(--theme-deep);
+      background: var(--surface);
+      border: 1px solid var(--theme-main);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .result-companion-frame {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 12px;
+      background: var(--surface);
+      border: 1px solid var(--theme-main);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(150, 130, 120, 0.1);
+      overflow: hidden;
+    }
+
+    .result-style-name {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .result-style-en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--grey-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .result-companion-note {
+      font-size: 0.78rem;
+      color: var(--theme-deep);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .portrait-caption {
+      font-size: 0.77rem;
+      color: var(--grey-muted);
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+
+    /* Aura Stats Bars */
+    .aura-stats {
+      background: var(--surface);
+      border: 1px solid var(--beige-line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+    }
+
+    .stat-bar-track {
+      height: 6px;
+      background: var(--beige-pill);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--theme-soft), var(--theme-main));
+      border-radius: 999px;
+    }
+
+    .stat-val {
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+
+    /* Detailed analysis blocks */
+    .analysis-box {
+      text-align: left;
+      background: var(--surface-soft);
+      border: 1px solid var(--beige-line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .analysis-label {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--theme-deep);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .fortune-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .mini-info-card {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      background: var(--theme-soft);
+      border: 1px solid var(--theme-main);
+    }
+
+    .mini-info-card.beige {
+      background: var(--surface);
+      border: 1px solid var(--beige-line);
+    }
+
+    .mini-info-val {
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.81rem;
+    }
+
+    .result-desc {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      font-weight: 300;
+      line-height: 1.68;
+      margin-bottom: 10px;
+    }
+
+    .result-desc:last-child {
+      margin-bottom: 0;
+    }
+
+    .roommate-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .roommate-avatar {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      background: var(--surface);
+      border: 1px solid var(--theme-main);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .roommate-avatar.clash {
+      border-style: dashed;
+      opacity: 0.85;
+    }
+
+    .roommate-avatar svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .result-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .result-tag {
+      font-size: 0.73rem;
+      color: var(--text-sub);
+      background: var(--surface);
+      border: 1px solid var(--beige-line);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .secret-archive {
+      border-top: 1px dashed var(--beige-line);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--grey-muted);
+    }
+
+    .secret-code-pill {
+      background: var(--theme-soft);
+      color: var(--text-main);
+      border: 1px solid var(--theme-main);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .screenshot-tip {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--theme-soft);
+      border: 1px dashed var(--theme-main);
+      border-radius: 14px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .screenshot-tip strong {
+      color: var(--theme-deep);
+      font-weight: 500;
+    }
+
+    .replay-btn {
+      display: block;
+      margin: 14px auto 0;
+      background: none;
+      border: none;
+      color: var(--grey-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .replay-btn:hover {
+      color: var(--text-main);
+    }
+
+    /* Color swatches for texture question */
+    .swatch {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Screen 1: Welcome -->
+    <section id="screen-welcome" class="card fade-in" aria-label="測驗開始">
+      <div class="welcome-wrap">
+        <div class="eyebrow">Home Sweet Home</div>
+
+        <div class="hero-illustration" aria-hidden="true">
+          <svg width="58" height="58" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 30L32 12L54 30" />
+            <path d="M16 26V50C16 51.1 16.9 52 18 52H46C47.1 52 48 51.1 48 50V26" />
+            <path d="M27 52V38C27 36.3 28.3 35 30 35H34C35.7 35 37 36.3 37 38V52" />
+            <path d="M32 25.5C32 25.5 28 22.8 28 20.4C28 19.1 29 18.2 30.2 18.2C31 18.2 31.7 18.7 32 19.4C32.3 18.7 33 18.2 33.8 18.2C35 18.2 36 19.1 36 20.4C36 22.8 32 25.5 32 25.5Z" fill="#E8C2C2" stroke="#C99696" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <h1 class="title-main">小窩氛圍與守護小夥伴</h1>
+        <p class="subtitle">
+          你的專屬小窩都是什麼樣的風格呢<br />
+          測出你家的氣場與專屬守護小夥伴<br />
+          ˚₊‧꒰ა(⸝⸝˙ᵕ˙⸝⸝)໒꒱ ‧₊˚♡
+        </p>
+
+        <button type="button" id="btn-start" class="btn-primary">開始測驗</button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Quiz -->
+    <section id="screen-quiz" class="card hidden" aria-label="測驗題目">
+      <div class="quiz-header">
+        <span id="step-label" class="step-label">Question 01 / 10</span>
+        <button type="button" id="btn-back" class="back-btn">← 上一題</button>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="progress-bar">
+        <div id="progress-fill" class="progress-fill" style="width: 10%;"></div>
+      </div>
+
+      <div id="question-container"></div>
+    </section>
+
+    <!-- Screen 2.5: Loading -->
+    <section id="screen-loading" class="card hidden" aria-label="分析中">
+      <div class="loading-wrap fade-in">
+        <div class="loading-orb" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 30L32 14L52 30" />
+            <path d="M18 26V48C18 49.1 18.9 50 20 50H44C45.1 50 46 49.1 46 48V26" />
+            <path d="M32 39C32 39 26.5 35.2 26.5 31.8C26.5 30 27.9 28.8 29.6 28.8C30.7 28.8 31.6 29.4 32 30.3C32.4 29.4 33.3 28.8 34.4 28.8C36.1 28.8 37.5 30 37.5 31.8C37.5 35.2 32 39 32 39Z" fill="#E8C2C2" stroke="#C59392" stroke-width="1.3" />
+          </svg>
+        </div>
+        <p class="loading-title">正在感應你的小窩氣場⋯</p>
+        <p class="loading-sub">守護小夥伴正在為你繪製專屬形象與分析報告</p>
+      </div>
+    </section>
+
+    <!-- Screen 3: Result -->
+    <section id="screen-result" class="card hidden" aria-label="測驗結果">
+      <div class="result-card-inner" id="result-card">
+        <div class="result-badge">NEW HOME STYLE CARD</div>
+
+        <div class="result-companion-frame" id="result-svg-box" aria-hidden="true"></div>
+
+        <h2 class="result-style-name" id="result-title">奶油系溫柔料理家</h2>
+        <div class="result-style-en" id="result-style-en">Warm Cream Ritualist</div>
+        <div class="result-companion-note" id="result-companion-note">守護小夥伴：粉灰小貓咪 × 療癒契合中</div>
+        <p class="portrait-caption" id="result-portrait-caption"></p>
+
+        <div class="aura-stats" id="aura-stats"></div>
+
+        <div class="fortune-grid" id="fortune-grid"></div>
+
+        <div class="analysis-box">
+          <div class="analysis-label">✦ 你的小窩人格解析</div>
+          <p class="result-desc" id="result-desc"></p>
+          <div class="analysis-label">✦ 你的日常小窩切片</div>
+          <p class="result-desc" id="result-snapshot"></p>
+
+          <div class="analysis-label" id="result-roommate-label">✦ 最佳室友小夥伴</div>
+          <div class="roommate-row">
+            <div class="roommate-avatar" id="result-roommate-avatar" aria-hidden="true"></div>
+            <p class="result-desc" id="result-roommate" style="margin-bottom:0;"></p>
+          </div>
+
+          <div class="analysis-label" id="result-clash-label">✦ 需磨合的室友小夥伴</div>
+          <div class="roommate-row">
+            <div class="roommate-avatar clash" id="result-clash-avatar" aria-hidden="true"></div>
+            <p class="result-desc" id="result-clash" style="margin-bottom:0;"></p>
+          </div>
+
+          <div class="analysis-label">✦ 給你的日常小靈感</div>
+          <p class="result-desc" id="result-advice"></p>
+        </div>
+
+        <div class="result-tags" id="result-tags"></div>
+
+        <div class="secret-archive">
+          <span>NEW CHAPTER 2026</span>
+          <span class="secret-code-pill" id="secret-code">NO.26-AB-0</span>
+        </div>
+      </div>
+
+      <button type="button" id="btn-save-card" class="btn-primary btn-save">儲存我的小窩氣場卡</button>
+
+      <p class="screenshot-tip" id="screenshot-tip">
+        把這張<strong>小窩氣場卡</strong>存圖或截圖傳給朋友！<br />
+        幫你把這份小窩好運勢好好存起來 ♡
+      </p>
+
+      <button type="button" id="btn-replay" class="replay-btn">再測一次</button>
+    </section>
+  </main>
+
+  <script>
+    // Minimalist Line-Art SVGs for 6 Companion Animals
+    const COMPANION_SVGS = {
+      CAT: {
+        name: "粉灰小貓咪",
+        sub: "慵懶療癒",
+        svg: `
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 26L15 13L26 20C28 19.3 30 19 32 19C34 19 36 19.3 38 20L49 13L46 26C48.5 29 50 32.8 50 37C50 46 42 52 32 52C22 52 14 46 14 37C14 32.8 15.5 29 18 26Z" fill="#FFFDFC"/>
+            <circle cx="25" cy="34" r="1.4" fill="#6E635F" stroke="none"/>
+            <circle cx="39" cy="34" r="1.4" fill="#6E635F" stroke="none"/>
+            <ellipse cx="21" cy="38" rx="3" ry="1.8" fill="#F0CACA" stroke="none"/>
+            <ellipse cx="43" cy="38" rx="3" ry="1.8" fill="#F0CACA" stroke="none"/>
+            <path d="M30 37L32 39L34 37" />
+            <path d="M11 35H17M11 39H17M47 35H53M47 39H53" stroke-width="1.3"/>
+          </svg>`
+      },
+      DOG: {
+        name: "奶油小狗狗",
+        sub: "暖心陪伴",
+        svg: `
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 24C13 24 10 30 11 36C11.5 39 14 40 16 38" fill="#F5E6E6"/>
+            <path d="M46 24C51 24 54 30 53 36C52.5 39 50 40 48 38" fill="#F5E6E6"/>
+            <path d="M17 28C17 20 23.5 16 32 16C40.5 16 47 20 47 28V37C47 45.5 40.5 51 32 51C23.5 51 17 45.5 17 37V28Z" fill="#FFFDFC"/>
+            <circle cx="25.5" cy="32" r="1.5" fill="#6E635F" stroke="none"/>
+            <circle cx="38.5" cy="32" r="1.5" fill="#6E635F" stroke="none"/>
+            <ellipse cx="21.5" cy="36.5" rx="2.8" ry="1.6" fill="#F0CACA" stroke="none"/>
+            <ellipse cx="42.5" cy="36.5" rx="2.8" ry="1.6" fill="#F0CACA" stroke="none"/>
+            <ellipse cx="32" cy="36.5" rx="2.4" ry="1.6" fill="#6E635F" stroke="none"/>
+            <path d="M29 40.5C30 42 31.5 42 32 40.5C32.5 42 34 42 35 40.5" />
+          </svg>`
+      },
+      PARROT: {
+        name: "粉嫩小鸚鵡",
+        sub: "元氣可愛",
+        svg: `
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M29 16C29 12 33 10 35 13C36.5 11 39 12.5 38 16" />
+            <path d="M20 35C20 23 25 16 33 16C41 16 45 23 45 34C45 43 39 50 32 50C25 50 20 44 20 35Z" fill="#FFFDFC"/>
+            <circle cx="28" cy="28" r="1.5" fill="#6E635F" stroke="none"/>
+            <circle cx="38" cy="28" r="1.5" fill="#6E635F" stroke="none"/>
+            <ellipse cx="24" cy="32" rx="2.8" ry="1.8" fill="#F0CACA" stroke="none"/>
+            <ellipse cx="41" cy="32" rx="2.8" ry="1.8" fill="#F0CACA" stroke="none"/>
+            <path d="M31 29.5C31 28.5 34 28.5 34 29.5C34 31.5 32.5 33.5 32.5 33.5C32.5 33.5 31 31.5 31 29.5Z" fill="#E8C2C2" stroke="#6E635F" stroke-width="1.3"/>
+            <path d="M22 37C25 36 27 40 25 45" />
+            <path d="M28 50V54M36 50V54" />
+          </svg>`
+      },
+      RABBIT: {
+        name: "軟萌垂耳兔",
+        sub: "溫柔敏感",
+        svg: `
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 25C15 26 12 36 14 43C15.5 46 19 45 20 41" fill="#F5E6E6"/>
+            <path d="M42 25C49 26 52 36 50 43C48.5 46 45 45 44 41" fill="#F5E6E6"/>
+            <path d="M19 32C19 23 24.5 18 32 18C39.5 18 45 23 45 32C45 42 39.5 48 32 48C24.5 48 19 42 19 32Z" fill="#FFFDFC"/>
+            <circle cx="26.5" cy="32" r="1.4" fill="#6E635F" stroke="none"/>
+            <circle cx="37.5" cy="32" r="1.4" fill="#6E635F" stroke="none"/>
+            <ellipse cx="23" cy="36" rx="2.6" ry="1.6" fill="#F0CACA" stroke="none"/>
+            <ellipse cx="41" cy="36" rx="2.6" ry="1.6" fill="#F0CACA" stroke="none"/>
+            <path d="M30 35.5L32 37L34 35.5M32 37V39" />
+          </svg>`
+      },
+      CAPYBARA: {
+        name: "佛系水豚君",
+        sub: "情緒穩定",
+        svg: `
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="14" r="3.5" fill="#E9F0EA" stroke="#7E9A82" stroke-width="1.3"/>
+            <path d="M32 10.5V8.5" stroke="#7E9A82" stroke-width="1.3"/>
+            <path d="M20 23C19 19 22 17 24 20" />
+            <path d="M44 23C45 19 42 17 40 20" />
+            <path d="M16 34C16 23 23 18 32 18C41 18 48 23 48 34C48 44 41.5 49 32 49C22.5 49 16 44 16 34Z" fill="#FFFDFC"/>
+            <path d="M23 30H27M37 30H41" />
+            <ellipse cx="21.5" cy="35" rx="2.8" ry="1.6" fill="#F0CACA" stroke="none"/>
+            <ellipse cx="42.5" cy="35" rx="2.8" ry="1.6" fill="#F0CACA" stroke="none"/>
+            <path d="M29 36C29 34 35 34 35 36C35 38.5 32 40 32 40C32 40 29 38.5 29 36Z" fill="#EFE6DB" stroke="#6E635F" stroke-width="1.3"/>
+            <path d="M32 40V42.5" />
+          </svg>`
+      },
+      HAMSTER: {
+        name: "暖陽小倉鼠",
+        sub: "細膩囤貨",
+        svg: `
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6E635F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="20" cy="21" r="4.5" fill="#E7EFF4"/>
+            <circle cx="44" cy="21" r="4.5" fill="#E7EFF4"/>
+            <path d="M16 35C16 24 22.5 19 32 19C41.5 19 48 24 48 35C48 44.5 41.5 49 32 49C22.5 49 16 44.5 16 35Z" fill="#FFFDFC"/>
+            <circle cx="26" cy="31" r="1.5" fill="#6E635F" stroke="none"/>
+            <circle cx="38" cy="31" r="1.5" fill="#6E635F" stroke="none"/>
+            <circle cx="22.5" cy="36" r="3.4" fill="#F3CACA" stroke="none"/>
+            <circle cx="41.5" cy="36" r="3.4" fill="#F3CACA" stroke="none"/>
+            <path d="M30 34.5C30.8 35.8 31.6 35.8 32 34.8C32.4 35.8 33.2 35.8 34 34.5" />
+          </svg>`
+      }
+    };
+
+    // Secret gift mapping:
+    // A: 迷你電鍋
+    // B: 手持吸塵器
+    // C: IP 清潔劑組
+    // D: 文青招財貓
+    // E: 迷你噴霧滅火器
+    const STYLE_PROFILES = {
+      A: {
+        title: "奶油系溫柔料理家",
+        en: "Warm Cream Ritualist",
+        theme: { soft: "#F6ECE0", main: "#DEC2A4", deep: "#9B7653" },
+        fortune: "食慾與幸福感雙倍上升",
+        luckyColor: "燕麥奶白 × 焦糖杏",
+        desc: "你對「家」的想像，總是連著一點暖呼呼的溫度與剛剛好的煙火氣。即使只是自己一個人的夜晚，只要能為自己準備一點熱騰騰的小食物，就能把平凡的一天過成值得收藏的日子。",
+        advice: "你的空間適合保留一處充滿溫度的「小小飲食角落」，搭配奶油白或柔霧感的器皿與工具，會讓你在忙碌之餘，最快找回被照顧的幸福感。",
+        stats: [
+          { label: "暖心儀式感", val: 94 },
+          { label: "生活治癒力", val: 88 },
+          { label: "空間清爽度", val: 79 }
+        ],
+        tags: ["#暖心儀式感", "#奶油質感", "#居家小確幸"]
+      },
+      B: {
+        title: "清爽系極簡生活家",
+        en: "Airy Minimalist",
+        theme: { soft: "#E7EFF4", main: "#BACEDB", deep: "#6B8B9E" },
+        fortune: "雜訊清空・好運順流中",
+        luckyColor: "靜謐天藍 × 奶油白",
+        desc: "你是那種「只要環境乾乾淨淨，心就會瞬間安靜下來」的人。對你來說，空間裡的留白與秩序感非常重要，不喜歡被太多雜物綁架，俐落順手的生活節奏最讓你感到自由。",
+        advice: "在挑選居家小物時，線條簡約、低飽和粉灰或米白色系、能「順手維持清爽」的單品最能收服你，讓家隨時保持剛整理好的呼吸感。",
+        stats: [
+          { label: "空間清爽度", val: 95 },
+          { label: "極簡秩序感", val: 90 },
+          { label: "暖心儀式感", val: 80 }
+        ],
+        tags: ["#極簡留白", "#順手整理", "#清爽呼吸感"]
+      },
+      C: {
+        title: "療癒系質感收藏家",
+        en: "Soft Aesthetic Curator",
+        theme: { soft: "#F6E7E7", main: "#E3C1C0", deep: "#B57E7D" },
+        fortune: "細節控的小確幸大爆發",
+        luckyColor: "乾燥玫瑰粉 × 柔米白",
+        desc: "你擁有把「日常瑣事」變成「可愛風景」的超能力！對細節與氣味特別敏銳，就算只是整理桌面或打掃空間，只要身邊出現喜歡的小設計與溫柔氣息，心情就會立刻亮起來。",
+        advice: "別委屈自己用長得太冰冷的日用品！把身邊的小工具換成帶點可愛巧思或淡淡香氣的款式，能讓你的日常幸福感直接翻倍。",
+        stats: [
+          { label: "細節美感力", val: 94 },
+          { label: "生活治癒力", val: 91 },
+          { label: "空間清爽度", val: 84 }
+        ],
+        tags: ["#可愛即正義", "#細節控", "#質感日常"]
+      },
+      D: {
+        title: "文青系開運小宇宙",
+        en: "Cozy Corner Dreamer",
+        theme: { soft: "#E9F0EA", main: "#BDD0BF", deep: "#6E8D72" },
+        fortune: "貴人與好運悄悄靠近中",
+        luckyColor: "鼠尾草草綠 × 柔奶茶",
+        desc: "你的小窩就像一座只屬於自己的微型美術館。你很重視空間裡的「一眼心動」，喜歡在窗邊、書桌或玄關擺上耐看的小擺飾，讓每次回家都像走進一個溫柔的小宇宙。",
+        advice: "挑東西時比起單純的機能，你更在意它能不能融入空間的整體氛圍。帶點手作溫度或開運寓意的小擺件，最能替你的角落加分。",
+        stats: [
+          { label: "角落氛圍感", val: 96 },
+          { label: "生活治癒力", val: 89 },
+          { label: "暖心儀式感", val: 83 }
+        ],
+        tags: ["#軟裝美學", "#文青角落", "#好運集氣中"]
+      },
+      E: {
+        title: "安心系溫柔守護派",
+        en: "Serene Sanctuary Keeper",
+        theme: { soft: "#EFEAE4", main: "#CBBFB3", deep: "#7D6F64" },
+        fortune: "平靜安穩・能量滿格期",
+        luckyColor: "暖奶茶灰 × 燕麥白",
+        desc: "外柔內剛的你，把家當成全世界最需要放鬆的避風港。你喜歡低調、耐看、一切都在掌握中的踏實感，比起華麗的裝飾，那份「隨時都安全又自在」的底氣更讓你心安。",
+        advice: "極簡霧面、不張揚卻在關鍵時刻很可靠的設計最符合你的氣場。替空間多留一點秩序與防護感，會讓你待在家時睡得特別安穩。",
+        stats: [
+          { label: "安心守護力", val: 96 },
+          { label: "極簡秩序感", val: 89 },
+          { label: "角落氛圍感", val: 82 }
+        ],
+        tags: ["#安全感滿分", "#低調質感", "#溫柔守護"]
+      }
+    };
+
+    const ROOMMATE_MATCH = {
+      CAT: {
+        partnerKey: "CAPYBARA",
+        partnerName: "佛系水豚君",
+        desc: "你需要獨立安靜的個人空間，而情緒穩定的「佛系水豚君」完全不會過度打擾你！你們可以各自待在角落放空，偶爾在客廳對到眼又覺得很安心。",
+        clashKey: "PARROT",
+        clashName: "粉嫩小鸚鵡",
+        clashDesc: "你最需要安靜的獨處角落，而活力滿滿的「粉嫩小鸚鵡」每天都在家開小小演唱會，住一起可能會讓你想偷偷戴上耳塞！"
+      },
+      DOG: {
+        partnerKey: "PARROT",
+        partnerName: "粉嫩小鸚鵡",
+        desc: "熱愛陪伴與互動的你，和元氣滿滿的「粉嫩小鸚鵡」一拍即合！一個負責把家裡氣氛炒熱，一個負責用溫暖接住對方，每天回家都充滿笑聲。",
+        clashKey: "CAT",
+        clashName: "粉灰小貓咪",
+        clashDesc: "熱情想黏在一起聊天的你，遇到常常躲進房間、需要大量個人空間的「粉灰小貓咪」，可能會覺得有點小孤單喔！"
+      },
+      PARROT: {
+        partnerKey: "DOG",
+        partnerName: "奶油小狗狗",
+        desc: "點子多、生活充滿活力的你，最需要像「奶油小狗狗」一樣願意認真聽你分享日常、隨時給你正向回應的室友，兩個人一起住絕對不會無聊！",
+        clashKey: "RABBIT",
+        clashName: "軟萌垂耳兔",
+        clashDesc: "說話節奏超快又愛分享的你，跟對聲音比較敏感、容易受驚嚇的「軟萌垂耳兔」同住，得小心別不小心嚇到對方～"
+      },
+      RABBIT: {
+        partnerKey: "CAT",
+        partnerName: "粉灰小貓咪",
+        desc: "心思細膩、對聲音與氛圍很敏感的你，最適合跟同樣喜歡輕聲細語、尊重邊界感的「粉灰小貓咪」同住，你們會把小窩維持得像雲朵一樣柔軟。",
+        clashKey: "DOG",
+        clashName: "奶油小狗狗",
+        clashDesc: "喜歡輕聲細語、維持柔和節奏的你，遇到太熱情又突然衝過來找你玩的「奶油小狗狗」，心臟可能會漏跳一拍！"
+      },
+      CAPYBARA: {
+        partnerKey: "HAMSTER",
+        partnerName: "暖陽小倉鼠",
+        desc: "隨遇而安、什麼都好說的你，跟喜歡把生活小細節打理得井井有條的「暖陽小倉鼠」超互補！一個負責提供滿滿鬆弛感，一個負責把小窩打點得超精緻。",
+        clashKey: "PARROT",
+        clashName: "粉嫩小鸚鵡",
+        clashDesc: "慢條斯理、隨時都在放空發呆的你，遇到節奏快又精力無限的「粉嫩小鸚鵡」，可能會覺得腦袋被可愛地轟炸了！"
+      },
+      HAMSTER: {
+        partnerKey: "RABBIT",
+        partnerName: "軟萌垂耳兔",
+        desc: "喜歡收集可愛小物與囤滿安全感的你，最適合跟溫柔體貼的「軟萌垂耳兔」一起生活！你們都很珍惜日常的小細節，會一起把家裡佈置得超治癒。",
+        clashKey: "DOG",
+        clashName: "奶油小狗狗",
+        clashDesc: "習慣把小東西收得整整齊齊的你，遇到超隨性、常常忘記東西放哪裡的「奶油小狗狗」，可能會忍不住想跟在後面幫忙收拾！"
+      }
+    };
+
+    const QUESTIONS = [
+      {
+        id: "companion",
+        type: "companion",
+        title: "如果可以選一隻小夥伴陪你一起窩在房間裡，你會選誰？",
+        hint: "選一隻最能代表你理想日常的小夥伴"
+      },
+      {
+        id: "recharge",
+        type: "single",
+        title: "放假待在小窩裡時，你的「充電開關」通常是怎麼運作的？",
+        hint: "選一個最能讓你恢復元氣的模式",
+        options: [
+          { label: "關起門來徹底獨處放空，享受不被打擾的安靜", scores: {} },
+          { label: "偶爾約一兩位好朋友來家裡吃東西、聊聊天", scores: {} },
+          { label: "開著喜歡的影片或音樂當背景音，邊聽邊做自己的事", scores: {} },
+          { label: "把空間整理得舒舒服服的，再窩進被窩或沙發", scores: {} },
+          { label: "直接躺平滑手機到自然醒，當一顆快樂的馬鈴薯", scores: {} }
+        ]
+      },
+      {
+        id: "cafe",
+        type: "single",
+        title: "走進一間陌生的韓系咖啡廳，你最先被哪個畫面吸引？",
+        hint: "憑第一直覺選一個最在意的細節",
+        options: [
+          { label: "灑在米白牆面與木桌上的午後陽光", scores: {} },
+          { label: "空氣裡剛出爐的麵包與淡淡咖啡香", scores: {} },
+          { label: "櫃檯旁老闆隨手擺放的可愛小物件", scores: {} },
+          { label: "店裡安靜舒服、讓人一秒放鬆的節奏", scores: {} }
+        ]
+      },
+      {
+        id: "timeOfDay",
+        type: "single",
+        title: "一天當中，哪個時刻待在小窩裡最讓你覺得「幸好有這個空間」？",
+        hint: "想像一下最療癒的時間切片",
+        options: [
+          { label: "清晨剛醒來、陽光還沒完全刺眼的微光時刻", scores: {} },
+          { label: "週末午後斜射進房間、空氣裡浮著光影的時刻", scores: {} },
+          { label: "傍晚天色暗下來，點亮一盞小燈的溫柔瞬間", scores: {} },
+          { label: "深夜洗完澡、世界都安靜下來的獨處時光", scores: {} }
+        ]
+      },
+      {
+        id: "decor",
+        type: "single",
+        title: "週末下午想把自己的空間重新佈置一下，你最想先改造哪裡？",
+        hint: "想像一下最想動手整理的小地方",
+        options: [
+          { label: "餐桌或小吧台，讓吃飯喝飲料更有儀式感", scores: { A: 2, D: 1 } },
+          { label: "沙發、床邊或書桌，把雜物收好、維持清爽", scores: { B: 2, C: 1 } },
+          { label: "窗台或玄關小櫃子，擺上讓人心情變好的小物", scores: { D: 2, C: 1 } },
+          { label: "門邊或動線角落，讓整個空間更有安全感與秩序", scores: { E: 2, B: 1 } },
+          { label: "其實不太熱衷佈置，能直接窩著休息就好", scores: { E: 1, A: 1 } }
+        ]
+      },
+      {
+        id: "shop",
+        type: "single",
+        title: "逛一家質感生活選物店時，哪一區最容易讓你停下腳步？",
+        hint: "通常你會在哪個貨架前待最久呢",
+        options: [
+          { label: "奶油色系的杯盤與溫柔織品區", scores: {} },
+          { label: "淡淡木質與花果調的香氛蠟燭區", scores: {} },
+          { label: "設計簡約、功能巧思滿滿的生活工具區", scores: {} },
+          { label: "充滿可愛小插畫與文創擺飾的角落", scores: {} },
+          { label: "其實很隨緣，通常跟著朋友逛或剛好看到喜歡就買", scores: {} }
+        ]
+      },
+      {
+        id: "bgm",
+        type: "single",
+        title: "如果把你的理想小窩變成一首背景音樂，它聽起來會像？",
+        hint: "選一首最貼近你心裡畫面的旋律",
+        options: [
+          { label: "星期天早上的輕快 Bossa Nova", scores: {} },
+          { label: "下雨天窗邊的溫柔純鋼琴曲", scores: {} },
+          { label: "帶點慵懶感的木吉他民謠", scores: {} },
+          { label: "只有微風吹過窗簾的安靜白噪音", scores: {} }
+        ]
+      },
+      {
+        id: "magic",
+        type: "single",
+        title: "如果能偷偷為日常空間加上一個「小魔法」，你最想要？",
+        hint: "選一個最讓你心動的生活狀態",
+        options: [
+          { label: "隨時都能輕鬆變出暖呼呼的一人份幸福料理", scores: { A: 3 } },
+          { label: "灰塵或小碎屑一秒消失，維持角落的清爽感", scores: { B: 3 } },
+          { label: "連日常整理都變得超可愛，做完心情好好", scores: { C: 3 } },
+          { label: "每天回到房間看到就微笑，覺得「今天會是幸運的一天！」", scores: { D: 3 } },
+          { label: "像隱形守護者一樣，給生活多一份安心保障", scores: { E: 3 } }
+        ]
+      },
+      {
+        id: "texture",
+        type: "single",
+        title: "閉上眼睛想像一下，這幾種感覺哪一個最像你的小窩？",
+        hint: "選一個最讓你覺得舒服的色系與狀態",
+        options: [
+          { label: "溫潤奶油白與霧面陶瓷感，看著就很柔和", swatch: "#F3EAE2", scores: { A: 1, D: 2 } },
+          { label: "粉灰極簡霧面設計，俐落耐看又不佔空間", swatch: "#E5CFCF", scores: { B: 2, E: 1 } },
+          { label: "帶點可愛插畫感與溫柔氣息的日常小角落", swatch: "#F5DEDE", scores: { C: 2, D: 1 } },
+          { label: "低調純淨、安安靜靜守護空間的極簡感", swatch: "#DDD6D1", scores: { E: 2, B: 1 } },
+          { label: "很隨和！沒有特定風格，別人搭配好我也覺得很棒", swatch: "#E9F0EA", scores: { D: 1, E: 1 } }
+        ]
+      },
+      {
+        id: "exclude",
+        type: "multi",
+        title: "最後一題！目前你的小窩裡，哪幾個角落已經打理得最有成就感了？",
+        hint: "可複選；如果都還在慢慢調整中，可直接選最後一項",
+        options: [
+          { label: "廚房與餐桌 — 隨時都能開伙煮東西的狀態", excludes: ["A"] },
+          { label: "整潔與收納 — 維持空間乾乾淨淨的工具都齊了", excludes: ["B", "C"] },
+          { label: "氛圍與擺飾 — 窗邊或櫃子已經擺滿喜歡的小物", excludes: ["D"] },
+          { label: "居家安心感 — 各種安全感與防護都安排好了", excludes: ["E"] },
+          { label: "還在慢慢長大中 — 空間還在持續探索與微調！", excludes: [], isNone: true }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    const answers = {
+      companion: null,
+      recharge: null,
+      cafe: null,
+      timeOfDay: null,
+      decor: null,
+      shop: null,
+      bgm: null,
+      magic: null,
+      texture: null,
+      exclude: []
+    };
+
+    const screenWelcome = document.getElementById("screen-welcome");
+    const screenQuiz = document.getElementById("screen-quiz");
+    const screenLoading = document.getElementById("screen-loading");
+    const screenResult = document.getElementById("screen-result");
+    const questionContainer = document.getElementById("question-container");
+    const stepLabel = document.getElementById("step-label");
+    const progressFill = document.getElementById("progress-fill");
+    const progressBar = document.getElementById("progress-bar");
+    const btnBack = document.getElementById("btn-back");
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      screenWelcome.classList.add("hidden");
+      screenQuiz.classList.remove("hidden");
+      screenQuiz.classList.add("fade-in");
+      currentStep = 0;
+      renderQuestion();
+    });
+
+    btnBack.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      } else {
+        screenQuiz.classList.add("hidden");
+        screenWelcome.classList.remove("hidden");
+        screenWelcome.classList.add("fade-in");
+      }
+    });
+
+    document.getElementById("btn-replay").addEventListener("click", () => {
+      answers.companion = null;
+      answers.recharge = null;
+      answers.cafe = null;
+      answers.timeOfDay = null;
+      answers.decor = null;
+      answers.shop = null;
+      answers.bgm = null;
+      answers.magic = null;
+      answers.texture = null;
+      answers.exclude = [];
+      currentStep = 0;
+      screenResult.classList.add("hidden");
+      screenWelcome.classList.remove("hidden");
+      screenWelcome.classList.add("fade-in");
+    });
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentStep];
+      const stepNum = currentStep + 1;
+      const stepStr = stepNum < 10 ? `0${stepNum}` : `${stepNum}`;
+      stepLabel.textContent = `Question ${stepStr} / ${QUESTIONS.length}`;
+      progressFill.style.width = `${(stepNum / QUESTIONS.length) * 100}%`;
+      progressBar.setAttribute("aria-valuenow", String(stepNum));
+
+      let html = `
+        <div class="fade-in">
+          <h2 class="question-title">${q.title}</h2>
+          <p class="question-hint">${q.hint}</p>
+      `;
+
+      if (q.type === "companion") {
+        html += `<div class="options-grid-3" role="radiogroup" aria-label="${q.title}">`;
+        for (const [key, item] of Object.entries(COMPANION_SVGS)) {
+          const isSelected = answers.companion === key;
+          html += `
+            <button type="button" class="option-btn companion-btn ${isSelected ? "selected" : ""}" data-companion="${key}" role="radio" aria-checked="${isSelected}">
+              <div class="companion-svg-box">${item.svg}</div>
+              <span class="companion-name">${item.name.replace(/粉灰|奶油|粉嫩|軟萌|佛系|暖陽/, "")}</span>
+              <span class="companion-sub">${item.sub}</span>
+            </button>
+          `;
+        }
+        html += `</div>`;
+      } else if (q.type === "single") {
+        html += `<div class="options-list" role="radiogroup" aria-label="${q.title}">`;
+        q.options.forEach((opt, idx) => {
+          const isSelected = answers[q.id] === idx;
+          const prefix = opt.swatch
+            ? `<span class="swatch" style="background:${opt.swatch}"></span>`
+            : `<span class="option-dot"></span>`;
+          html += `
+            <button type="button" class="option-btn ${isSelected ? "selected" : ""}" data-index="${idx}" role="radio" aria-checked="${isSelected}">
+              ${prefix}
+              <span>${opt.label}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === "multi") {
+        html += `<div class="options-list" role="group" aria-label="${q.title}">`;
+        q.options.forEach((opt, idx) => {
+          const isSelected = answers.exclude.includes(idx);
+          html += `
+            <button type="button" class="option-btn ${isSelected ? "selected" : ""}" data-multi-index="${idx}" aria-pressed="${isSelected}">
+              <span class="option-dot"></span>
+              <span>${opt.label}</span>
+            </button>
+          `;
+        });
+        html += `</div>
+          <button type="button" id="btn-finish" class="btn-primary btn-soft">查看我的小窩風格卡</button>
+        `;
+      }
+
+      html += `</div>`;
+      questionContainer.innerHTML = html;
+      bindQuestionEvents(q);
+    }
+
+    function bindQuestionEvents(q) {
+      if (q.type === "companion") {
+        questionContainer.querySelectorAll("[data-companion]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            answers.companion = btn.getAttribute("data-companion");
+            advanceStep();
+          });
+        });
+      } else if (q.type === "single") {
+        questionContainer.querySelectorAll("[data-index]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            answers[q.id] = Number(btn.getAttribute("data-index"));
+            advanceStep();
+          });
+        });
+      } else if (q.type === "multi") {
+        const buttons = questionContainer.querySelectorAll("[data-multi-index]");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-multi-index"));
+            const opt = q.options[idx];
+
+            if (opt.isNone) {
+              answers.exclude = answers.exclude.includes(idx) ? [] : [idx];
+            } else {
+              const noneIdx = q.options.findIndex((o) => o.isNone);
+              answers.exclude = answers.exclude.filter((i) => i !== noneIdx);
+              if (answers.exclude.includes(idx)) {
+                answers.exclude = answers.exclude.filter((i) => i !== idx);
+              } else {
+                answers.exclude.push(idx);
+              }
+            }
+            buttons.forEach((b) => {
+              const bIdx = Number(b.getAttribute("data-multi-index"));
+              const active = answers.exclude.includes(bIdx);
+              b.classList.toggle("selected", active);
+              b.setAttribute("aria-pressed", String(active));
+            });
+          });
+        });
+
+        document.getElementById("btn-finish").addEventListener("click", showResult);
+      }
+    }
+
+    function buildPortraitSVG(profileKey, companionKey, theme) {
+      const outfitConfig = {
+        A: {
+          desc: "穿著暖奶油圍裙、手裡捧著熱呼呼小杯子的溫柔料理家",
+          accessory: `<path d="M29 66V86H55V66" fill="#FFFDF9" stroke="#6E635F" stroke-width="1.3"/><path d="M62 72H68C70 72 70 77 68 77H62" stroke="#6E635F" stroke-width="1.3"/><rect x="57" y="70" width="6" height="9" rx="1.5" fill="#FFFDF9" stroke="#6E635F" stroke-width="1.3"/><path d="M59 67C59 65 60.5 65 60.5 63.5" stroke="#B7A9A1" stroke-width="1.1"/>`
+        },
+        B: {
+          desc: "穿著靜謐天藍高領毛衣、散發清爽俐落氣息的極簡生活家",
+          accessory: `<path d="M35 58H49V63H35Z" fill="${theme.main}" stroke="#6E635F" stroke-width="1.3"/>`
+        },
+        C: {
+          desc: "別著乾燥玫瑰粉小髮夾、帶著溫柔微笑的質感收藏家",
+          accessory: `<path d="M52 33L56 31V35L52 33ZM52 33L48 31V35L52 33Z" fill="${theme.main}" stroke="#6E635F" stroke-width="1.1"/>`
+        },
+        D: {
+          desc: "戴著文青圓框眼鏡、穿著鼠尾草綠針織背心的浪漫夢想家",
+          accessory: `<circle cx="36.5" cy="43" r="4.2" fill="none" stroke="#6E635F" stroke-width="1.2"/><circle cx="47.5" cy="43" r="4.2" fill="none" stroke="#6E635F" stroke-width="1.2"/><path d="M40.7 43H43.3" stroke="#6E635F" stroke-width="1.2"/>`
+        },
+        E: {
+          desc: "圍著暖奶茶色柔軟圍巾、散發沉穩安心感的溫柔守護者",
+          accessory: `<path d="M29 59C34 64 50 64 55 59C57 62 56 67 52 68H32C28 67 27 62 29 59Z" fill="${theme.main}" stroke="#6E635F" stroke-width="1.3"/><path d="M46 67V76H52V66" fill="${theme.soft}" stroke="#6E635F" stroke-width="1.3"/>`
+        }
+      };
+
+      const miniAnimals = {
+        CAT: `
+          <g transform="translate(60, 44)">
+            <path d="M5 10L3 2L10 6C12 5.5 14 5.5 16 6L23 2L21 10C23 12 24 15 24 18C24 23 19 27 13 27C7 27 2 23 2 18C2 15 3 12 5 10Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
+            <circle cx="9.5" cy="15.5" r="1.1" fill="#6E635F"/>
+            <circle cx="16.5" cy="15.5" r="1.1" fill="#6E635F"/>
+            <ellipse cx="7" cy="18" rx="1.8" ry="1.1" fill="#F0CACA"/>
+            <ellipse cx="19" cy="18" rx="1.8" ry="1.1" fill="#F0CACA"/>
+            <path d="M11.5 17.5L13 18.8L14.5 17.5" stroke="#6E635F" stroke-width="1.2"/>
+          </g>`,
+        DOG: `
+          <g transform="translate(60, 44)">
+            <path d="M5 10C2 10 0 14 1 18C1.5 20 3 20 4 19" fill="${theme.soft}" stroke="#6E635F" stroke-width="1.3"/>
+            <path d="M21 10C24 10 26 14 25 18C24.5 20 23 20 22 19" fill="${theme.soft}" stroke="#6E635F" stroke-width="1.3"/>
+            <path d="M4 13C4 7 8 5 13 5C18 5 22 7 22 13V18C22 23 18 27 13 27C8 27 4 23 4 18V13Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
+            <circle cx="9.5" cy="14.5" r="1.1" fill="#6E635F"/>
+            <circle cx="16.5" cy="14.5" r="1.1" fill="#6E635F"/>
+            <ellipse cx="13" cy="17.5" rx="1.6" ry="1.1" fill="#6E635F"/>
+            <ellipse cx="7.5" cy="17.5" rx="1.6" ry="1" fill="#F0CACA"/>
+            <ellipse cx="18.5" cy="17.5" rx="1.6" ry="1" fill="#F0CACA"/>
+          </g>`,
+        PARROT: `
+          <g transform="translate(61, 41)">
+            <path d="M11 6C11 3 14 2 15 4C16 3 17.5 4 17 6" stroke="#6E635F" stroke-width="1.3"/>
+            <path d="M5 18C5 10 8.5 6 13.5 6C18.5 6 22 10 22 18C22 24 18 28 13.5 28C9 28 5 24 5 18Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
+            <circle cx="10.5" cy="14" r="1.1" fill="#6E635F"/>
+            <circle cx="16.5" cy="14" r="1.1" fill="#6E635F"/>
+            <circle cx="8.5" cy="16.8" r="1.8" fill="#F0CACA"/>
+            <circle cx="18.5" cy="16.8" r="1.8" fill="#F0CACA"/>
+            <path d="M12.5 15.5C12.5 14.8 14.5 14.8 14.5 15.5C14.5 16.8 13.5 18 13.5 18C13.5 18 12.5 16.8 12.5 15.5Z" fill="#E8C2C2" stroke="#6E635F" stroke-width="1.1"/>
+          </g>`,
+        RABBIT: `
+          <g transform="translate(60, 44)">
+            <path d="M6 10C2 11 0 17 1.5 22C2.5 23.5 4.5 23 5 20.5" fill="#F5E6E6" stroke="#6E635F" stroke-width="1.3"/>
+            <path d="M20 10C24 11 26 17 24.5 22C23.5 23.5 21.5 23 21 20.5" fill="#F5E6E6" stroke="#6E635F" stroke-width="1.3"/>
+            <path d="M4 15C4 9 8 6 13 6C18 6 22 9 22 15C22 22 18 26 13 26C8 26 4 22 4 15Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
+            <circle cx="9.5" cy="15" r="1.1" fill="#6E635F"/>
+            <circle cx="16.5" cy="15" r="1.1" fill="#6E635F"/>
+            <ellipse cx="7.5" cy="17.8" rx="1.6" ry="1" fill="#F0CACA"/>
+            <ellipse cx="18.5" cy="17.8" rx="1.6" ry="1" fill="#F0CACA"/>
+            <path d="M12 17.2L13 18.2L14 17.2" stroke="#6E635F" stroke-width="1.1"/>
+          </g>`,
+        CAPYBARA: `
+          <g transform="translate(60, 44)">
+            <circle cx="13" cy="5" r="2.2" fill="#E9F0EA" stroke="#7E9A82" stroke-width="1.1"/>
+            <path d="M3 16C3 9 7.5 7 13 7C18.5 7 23 9 23 16C23 22.5 19 26 13 26C7 26 3 22.5 3 16Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
+            <path d="M8 14H10.5M15.5 14H18" stroke="#6E635F" stroke-width="1.3"/>
+            <ellipse cx="7" cy="17" rx="1.7" ry="1" fill="#F0CACA"/>
+            <ellipse cx="19" cy="17" rx="1.7" ry="1" fill="#F0CACA"/>
+            <path d="M11 17.5C11 16.3 15 16.3 15 17.5C15 19 13 20 13 20C13 20 11 19 11 17.5Z" fill="#EFE6DB" stroke="#6E635F" stroke-width="1.1"/>
+          </g>`,
+        HAMSTER: `
+          <g transform="translate(60, 44)">
+            <circle cx="6" cy="8" r="2.8" fill="#E7EFF4" stroke="#6E635F" stroke-width="1.3"/>
+            <circle cx="20" cy="8" r="2.8" fill="#E7EFF4" stroke="#6E635F" stroke-width="1.3"/>
+            <path d="M3 16C3 9.5 7 7 13 7C19 7 23 9.5 23 16C23 22.5 19 26 13 26C7 26 3 22.5 3 16Z" fill="#FFFDFC" stroke="#6E635F" stroke-width="1.4"/>
+            <circle cx="9.5" cy="14.5" r="1.1" fill="#6E635F"/>
+            <circle cx="16.5" cy="14.5" r="1.1" fill="#6E635F"/>
+            <circle cx="7.5" cy="17.8" r="2" fill="#F3CACA"/>
+            <circle cx="18.5" cy="17.8" r="2" fill="#F3CACA"/>
+            <path d="M11.8 17C12.3 17.8 12.8 17.8 13 17.2C13.2 17.8 13.7 17.8 14.2 17" stroke="#6E635F" stroke-width="1.1"/>
+          </g>`
+      };
+
+      const cfg = outfitConfig[profileKey] || outfitConfig.C;
+      const svg = `
+        <svg width="104" height="104" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="48" cy="50" r="40" fill="${theme.soft}" />
+          <path d="M25 46C24 27 32 20 42 20C52 20 60 27 59 46C59 54 57 59 54 61H30C27 59 25 54 25 46Z" fill="#EFE6DC" stroke="#6E635F" stroke-width="1.5"/>
+          <path d="M22 86C23 68 30 61 42 61C54 61 61 68 62 86" fill="${theme.soft}" stroke="#6E635F" stroke-width="1.5"/>
+          <path d="M24 86C25 71 31 64 42 64C53 64 59 71 60 86" fill="${theme.main}" opacity="0.55"/>
+          <path d="M38 56V62C38 64 46 64 46 62V56" fill="#FFFDF9" stroke="#6E635F" stroke-width="1.4"/>
+          <path d="M29 41C29 31 34 26 42 26C50 26 55 31 55 41C55 50.5 49.5 57 42 57C34.5 57 29 50.5 29 41Z" fill="#FFFDF9" stroke="#6E635F" stroke-width="1.5"/>
+          <path d="M29 38C32 31 37 29 42 32C46 29 52 31 55 38" fill="#EFE6DC" stroke="#6E635F" stroke-width="1.4"/>
+          <circle cx="36.5" cy="43" r="1.5" fill="#6E635F"/>
+          <circle cx="47.5" cy="43" r="1.5" fill="#6E635F"/>
+          <ellipse cx="33.5" cy="46.8" rx="2.8" ry="1.6" fill="#F3CACA"/>
+          <ellipse cx="50.5" cy="46.8" rx="2.8" ry="1.6" fill="#F3CACA"/>
+          <path d="M39.5 48.5C40.8 50 43.2 50 44.5 48.5" stroke="#6E635F" stroke-width="1.35"/>
+          ${cfg.accessory}
+          ${miniAnimals[companionKey] || miniAnimals.CAT}
+        </svg>
+      `;
+
+      return { svg, caption: cfg.desc };
+    }
+
+    function advanceStep() {
+      if (currentStep < QUESTIONS.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+
+      ["decor", "magic", "texture"].forEach((qId) => {
+        const q = QUESTIONS.find((item) => item.id === qId);
+        const selectedIdx = answers[qId];
+        if (selectedIdx !== null && q.options[selectedIdx]) {
+          const pts = q.options[selectedIdx].scores;
+          for (const [key, val] of Object.entries(pts)) {
+            scores[key] += val;
+          }
+        }
+      });
+
+      const excludedKeys = new Set();
+      const qExclude = QUESTIONS.find((item) => item.id === "exclude");
+      answers.exclude.forEach((idx) => {
+        const opt = qExclude.options[idx];
+        if (opt && opt.excludes) {
+          opt.excludes.forEach((k) => excludedKeys.add(k));
+        }
+      });
+
+      const ranked = Object.keys(scores).sort((a, b) => {
+        const aEx = excludedKeys.has(a) ? 1 : 0;
+        const bEx = excludedKeys.has(b) ? 1 : 0;
+        if (aEx !== bEx) return aEx - bEx;
+        return scores[b] - scores[a];
+      });
+
+      const top1 = ranked[0];
+      const top2 = ranked[1];
+      const excludedStr = excludedKeys.size > 0 ? Array.from(excludedKeys).sort().join("") : "0";
+      const secretCode = `NO.26-${top1}${top2}-${excludedStr}`;
+
+      const profile = STYLE_PROFILES[top1];
+      const companionKey = answers.companion || "CAT";
+      const companion = COMPANION_SVGS[companionKey];
+      const roommateMatch = ROOMMATE_MATCH[companionKey];
+
+      screenResult.style.setProperty("--theme-soft", profile.theme.soft);
+      screenResult.style.setProperty("--theme-main", profile.theme.main);
+      screenResult.style.setProperty("--theme-deep", profile.theme.deep);
+
+      const rechargeSnippets = [
+        "關起門來安靜獨處放空",
+        "和一兩位好友在小窩裡吃東西聊天",
+        "開著影片或音樂當作背景陪伴",
+        "把空間整理舒服後窩進沙發",
+        "直接躺平滑手機當顆快樂馬鈴薯"
+      ];
+      const timeSnippets = [
+        "清晨剛醒來的微光時刻",
+        "週末午後光影斜射進房間的時刻",
+        "傍晚點亮一盞小燈的溫柔瞬間",
+        "深夜世界安靜下來的獨處時光"
+      ];
+      const bgmSnippets = [
+        "輕快的 Bossa Nova",
+        "溫柔的純鋼琴曲",
+        "慵懶的木吉他民謠",
+        "像微風一樣的白噪音"
+      ];
+      const rText = rechargeSnippets[answers.recharge ?? 0];
+      const tText = timeSnippets[answers.timeOfDay ?? 2];
+      const bText = bgmSnippets[answers.bgm ?? 1];
+      const snapshotText = `你最享受在「${tText}」，搭配著${bText}，用「${rText}」的方式替自己充飽電——這就是專屬於你的小窩幸福節奏。`;
+
+      const portrait = buildPortraitSVG(top1, companionKey, profile.theme);
+      document.getElementById("result-svg-box").innerHTML = portrait.svg;
+      document.getElementById("result-title").textContent = profile.title;
+      document.getElementById("result-style-en").textContent = profile.en;
+      document.getElementById("result-companion-note").textContent = `守護小夥伴：${companion.name} × 療癒契合中`;
+      document.getElementById("result-portrait-caption").textContent = `形象素描：${portrait.caption}`;
+      document.getElementById("result-desc").textContent = profile.desc;
+      document.getElementById("result-snapshot").textContent = snapshotText;
+      document.getElementById("result-roommate-label").textContent = `✦ 最佳室友小夥伴：${roommateMatch.partnerName}`;
+      document.getElementById("result-roommate-avatar").innerHTML = COMPANION_SVGS[roommateMatch.partnerKey].svg;
+      document.getElementById("result-roommate").textContent = roommateMatch.desc;
+      document.getElementById("result-clash-label").textContent = `✦ 需磨合的室友小夥伴：${roommateMatch.clashName}`;
+      document.getElementById("result-clash-avatar").innerHTML = COMPANION_SVGS[roommateMatch.clashKey].svg;
+      document.getElementById("result-clash").textContent = roommateMatch.clashDesc;
+      document.getElementById("result-advice").textContent = profile.advice;
+
+      const statsEl = document.getElementById("aura-stats");
+      statsEl.innerHTML = profile.stats.map((s) => `
+        <div class="stat-row">
+          <span>${s.label}</span>
+          <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${s.val}%"></div></div>
+          <span class="stat-val">${s.val}%</span>
+        </div>
+      `).join("");
+
+      const fortuneEl = document.getElementById("fortune-grid");
+      fortuneEl.innerHTML = `
+        <div class="mini-info-card">
+          <div class="analysis-label">✿ 近期小窩運勢</div>
+          <div class="mini-info-val">${profile.fortune}</div>
+        </div>
+        <div class="mini-info-card beige">
+          <div class="analysis-label">☁ 你的小窩開運色</div>
+          <div class="mini-info-val">${profile.luckyColor}</div>
+        </div>
+      `;
+
+      const tagsEl = document.getElementById("result-tags");
+      tagsEl.innerHTML = profile.tags.map((t) => `<span class="result-tag">${t}</span>`).join("");
+
+      document.getElementById("secret-code").textContent = secretCode;
+
+      const saveBtn = document.getElementById("btn-save-card");
+      saveBtn.textContent = "儲存我的小窩氣場卡";
+      saveBtn.disabled = false;
+
+      screenQuiz.classList.add("hidden");
+      screenLoading.classList.remove("hidden");
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const delay = prefersReduced ? 350 : 1500;
+
+      setTimeout(() => {
+        screenLoading.classList.add("hidden");
+        screenResult.classList.remove("hidden");
+        screenResult.classList.add("fade-in");
+      }, delay);
+    }
+
+    document.getElementById("btn-save-card").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-save-card");
+      const cardEl = document.getElementById("result-card");
+
+      if (typeof html2canvas !== "function") {
+        btn.textContent = "請直接手機截圖保存 ♡";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "正在生成小窩氣場卡⋯";
+
+      try {
+        const canvas = await html2canvas(cardEl, {
+          scale: 2,
+          backgroundColor: "#F6EFE6",
+          useCORS: true
+        });
+        const link = document.createElement("a");
+        link.download = "我的小窩氣場卡.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        btn.textContent = "已儲存！快傳給朋友看看 ♡";
+      } catch (err) {
+        btn.textContent = "請直接手機截圖保存 ♡";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
