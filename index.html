@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>小窩氛圍與守護小夥伴</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="小窩氛圍與守護小夥伴" />
+  <meta property="og:description" content="你的專屬小窩都是什麼樣的風格呢？測出你的小窩精靈與居家守護靈 ♡" />
+  <meta property="og:image" content="https://chloewh8.github.io/home-vibe-test/assets/welcome_home.jpg" />
+  <meta property="og:url" content="https://chloewh8.github.io/home-vibe-test/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
@@ -951,10 +956,10 @@
         </div>
       </div>
 
-      <button type="button" id="btn-save-card" class="btn-primary btn-save">儲存我的小窩氣場卡</button>
+      <button type="button" id="btn-save-card" class="btn-primary btn-save">儲存我的小窩精靈卡</button>
 
       <p class="screenshot-tip" id="screenshot-tip">
-        把這張<strong>小窩氣場卡</strong>存圖或截圖傳給朋友！<br />
+        把這張<strong>小窩精靈卡</strong>存圖或截圖傳給朋友！<br />
         幫你把這份小窩好運勢好好存起來 ♡
       </p>
 
@@ -1404,6 +1409,7 @@
       html += `</div>`;
       questionContainer.innerHTML = html;
       bindQuestionEvents(q);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function bindQuestionEvents(q) {
@@ -1595,11 +1601,12 @@
       document.getElementById("secret-code").textContent = secretCode;
 
       const saveBtn = document.getElementById("btn-save-card");
-      saveBtn.textContent = "儲存我的小窩氣場卡";
+      saveBtn.textContent = "儲存我的小窩精靈卡";
       saveBtn.disabled = false;
 
       screenQuiz.classList.add("hidden");
       screenLoading.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
 
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const delay = prefersReduced ? 350 : 1500;
@@ -1608,6 +1615,7 @@
         screenLoading.classList.add("hidden");
         screenResult.classList.remove("hidden");
         screenResult.classList.add("fade-in");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }, delay);
     }
 
