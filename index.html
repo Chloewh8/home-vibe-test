@@ -817,14 +817,14 @@
       user-select: auto;
     }
 
-    /* Hidden 4x6 (2:3) Postcard Export Canvas (420 x 630 -> 1260 x 1890 @3x) */
+    /* Hidden 4x6 (2:3) Full-Content Postcard Export Canvas (480 x 720 -> 1440 x 2160 @3x) */
     .postcard-export {
       position: fixed;
       left: -9999px;
       top: 0;
-      width: 420px;
-      height: 630px;
-      padding: 20px;
+      width: 480px;
+      height: 720px;
+      padding: 16px;
       background: #F6EFE6;
       font-family: var(--font-sans);
       color: var(--text-main);
@@ -836,12 +836,12 @@
       height: 100%;
       background: #FFFDF9;
       border: 1.5px solid var(--theme-main, #E3C1C0);
-      border-radius: 20px;
-      padding: 22px 20px 16px;
+      border-radius: 18px;
+      padding: 14px 16px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      text-align: center;
+      text-align: left;
       position: relative;
       overflow: hidden;
     }
@@ -852,28 +852,37 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 5px;
+      height: 4px;
       background: linear-gradient(90deg, var(--beige-pill), var(--theme-main, #E3C1C0), var(--beige-line));
+    }
+
+    .pc-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--beige-line);
     }
 
     .pc-portrait-wrap {
       position: relative;
-      width: 132px;
-      height: 132px;
-      margin: 6px auto 10px;
+      width: 86px;
+      height: 86px;
+      min-width: 86px;
     }
 
     .pc-portrait-frame {
-      width: 132px;
-      height: 132px;
-      border-radius: 22px;
+      width: 86px;
+      height: 86px;
+      border-radius: 16px;
       background: #F5F0EE;
       border: 1.5px solid var(--theme-main, #E3C1C0);
       overflow: hidden;
     }
 
     .pc-portrait-frame img,
-    .pc-animal-badge img {
+    .pc-animal-badge img,
+    .pc-rm-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -881,32 +890,72 @@
 
     .pc-animal-badge {
       position: absolute;
-      right: -8px;
-      bottom: -8px;
-      width: 50px;
-      height: 50px;
+      right: -5px;
+      bottom: -5px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: #F5F0EE;
       border: 2px solid #FFFDF9;
       overflow: hidden;
     }
 
+    .pc-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
     .pc-box {
       background: var(--surface-soft);
       border: 1px solid var(--beige-line);
-      border-radius: 14px;
-      padding: 10px 14px;
+      border-radius: 10px;
+      padding: 7px 9px;
       text-align: left;
+    }
+
+    .pc-label {
+      font-size: 0.64rem;
+      font-weight: 500;
+      color: var(--theme-deep);
+      margin-bottom: 2px;
+      letter-spacing: 0.03em;
+    }
+
+    .pc-text {
+      font-size: 0.63rem;
+      color: var(--text-sub);
+      line-height: 1.42;
+      font-weight: 300;
+    }
+
+    .pc-rm-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .pc-rm-avatar {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--theme-main);
+      overflow: hidden;
+      background: #F5F0EE;
+      margin-top: 2px;
     }
 
     .pc-spell {
       background: var(--theme-soft, #F5E5E4);
       border: 1px dashed var(--theme-main, #E3C1C0);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.8rem;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.66rem;
       color: var(--text-main);
-      line-height: 1.55;
+      text-align: center;
+      line-height: 1.4;
+      font-weight: 500;
     }
 
     .save-modal-actions {
@@ -1059,34 +1108,83 @@
     </section>
   </main>
 
-  <!-- Hidden 4x6 Postcard Layout for Print-Ready Export -->
+  <!-- Hidden 4x6 Postcard Layout (Full Content, 2-Column Editorial) -->
   <div id="postcard-export" class="postcard-export" aria-hidden="true">
     <div class="postcard-inner">
-      <div>
-        <div class="result-badge" style="margin-bottom:8px;">HOME SPIRIT POSTCARD</div>
+      <div class="pc-header">
         <div class="pc-portrait-wrap">
           <div class="pc-portrait-frame" id="pc-svg-box"></div>
           <div class="pc-animal-badge" id="pc-animal-badge"></div>
         </div>
-        <div class="result-style-name" id="pc-title" style="font-size:1.25rem;"></div>
-        <div class="result-style-en" id="pc-en" style="margin-bottom:4px;"></div>
-        <div class="result-companion-note" id="pc-companion" style="margin-bottom:10px;"></div>
+        <div style="flex:1;">
+          <div class="result-badge" style="font-size:0.65rem; padding:2px 8px; margin-bottom:4px;">HOME SPIRIT POSTCARD</div>
+          <div class="result-style-name" id="pc-title" style="font-size:1.12rem; margin-bottom:1px;"></div>
+          <div class="result-style-en" id="pc-en" style="font-size:0.76rem; margin-bottom:3px;"></div>
+          <div class="result-companion-note" id="pc-companion" style="font-size:0.7rem; margin-bottom:0;"></div>
+        </div>
       </div>
 
-      <div class="aura-stats" id="pc-stats" style="margin-bottom:8px; padding:10px 12px;"></div>
+      <div class="pc-grid-2">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div class="aura-stats" id="pc-stats" style="margin-bottom:0; padding:7px 9px; gap:4px; font-size:0.66rem;"></div>
+          <div class="pc-grid-2" style="gap:6px;">
+            <div class="mini-info-card" style="padding:6px 8px;">
+              <div class="pc-label">✿ 近期小窩運勢</div>
+              <div class="mini-info-val" id="pc-fortune" style="font-size:0.66rem;"></div>
+            </div>
+            <div class="mini-info-card beige" style="padding:6px 8px;">
+              <div class="pc-label">☁ 小窩開運色</div>
+              <div class="mini-info-val" id="pc-lucky-color" style="font-size:0.66rem;"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div class="pc-box" style="flex:1;">
+            <div class="pc-label">✦ 你是哪一種小窩精靈</div>
+            <div class="pc-text" id="pc-desc"></div>
+          </div>
+          <div class="pc-box" style="flex:1;">
+            <div class="pc-label" id="pc-magic-label">✦ 專屬居家魔法</div>
+            <div class="pc-text" id="pc-magic-desc"></div>
+          </div>
+        </div>
+      </div>
 
-      <div class="pc-box" style="margin-bottom:8px;">
-        <div class="analysis-label" id="pc-magic-label" style="margin-bottom:2px;"></div>
-        <p class="result-desc" id="pc-magic-desc" style="font-size:0.77rem; line-height:1.55; margin-bottom:0;"></p>
+      <div class="pc-grid-2">
+        <div class="pc-box">
+          <div class="pc-label">✦ 你的日常小窩切片</div>
+          <div class="pc-text" id="pc-snapshot"></div>
+        </div>
+        <div class="pc-box">
+          <div class="pc-label">✦ 給小窩精靈的日常靈感</div>
+          <div class="pc-text" id="pc-advice"></div>
+        </div>
+      </div>
+
+      <div class="pc-grid-2">
+        <div class="pc-box">
+          <div class="pc-label" id="pc-rm-label"></div>
+          <div class="pc-rm-row">
+            <div class="pc-rm-avatar" id="pc-rm-avatar"></div>
+            <div class="pc-text" id="pc-rm-desc"></div>
+          </div>
+        </div>
+        <div class="pc-box">
+          <div class="pc-label" id="pc-clash-label"></div>
+          <div class="pc-rm-row">
+            <div class="pc-rm-avatar" id="pc-clash-avatar" style="border-style:dashed;"></div>
+            <div class="pc-text" id="pc-clash-desc"></div>
+          </div>
+        </div>
       </div>
 
       <div class="pc-spell" id="pc-spell"></div>
 
       <div>
-        <div class="result-tags" id="pc-tags" style="margin:8px 0 8px;"></div>
-        <div class="secret-archive" style="padding-top:8px;">
+        <div class="result-tags" id="pc-tags" style="margin:0 0 6px; gap:4px;"></div>
+        <div class="secret-archive" style="padding-top:6px; font-size:0.72rem;">
           <span>NEW CHAPTER 2026</span>
-          <span class="secret-code-pill" id="pc-secret-code"></span>
+          <span class="secret-code-pill" id="pc-secret-code" style="font-size:0.72rem;"></span>
         </div>
       </div>
     </div>
@@ -1725,7 +1823,7 @@
 
       document.getElementById("secret-code").textContent = secretCode;
 
-      // Populate hidden 4x6 Postcard Export layout
+      // Populate hidden 4x6 Full-Content Postcard Export layout
       const pcEl = document.getElementById("postcard-export");
       pcEl.style.setProperty("--theme-soft", profile.theme.soft);
       pcEl.style.setProperty("--theme-main", profile.theme.main);
@@ -1736,9 +1834,20 @@
       document.getElementById("pc-en").textContent = profile.en;
       document.getElementById("pc-companion").textContent = `契約守護靈：${companion.name}（${companion.sub}）`;
       document.getElementById("pc-stats").innerHTML = statsEl.innerHTML;
-      document.getElementById("pc-magic-label").textContent = `✦ 專屬居家魔法：${profile.magicName}`;
+      document.getElementById("pc-fortune").textContent = profile.fortune;
+      document.getElementById("pc-lucky-color").textContent = profile.luckyColor;
+      document.getElementById("pc-desc").textContent = profile.desc;
+      document.getElementById("pc-magic-label").textContent = `✦ 居家魔法：${profile.magicName}`;
       document.getElementById("pc-magic-desc").textContent = profile.magicDesc;
-      document.getElementById("pc-spell").textContent = `✦ 幸運咒語：${profile.spell}`;
+      document.getElementById("pc-snapshot").textContent = snapshotText;
+      document.getElementById("pc-advice").textContent = profile.advice;
+      document.getElementById("pc-rm-label").textContent = `✦ 最佳同行：${roommateMatch.partnerName} (98%)`;
+      document.getElementById("pc-rm-avatar").innerHTML = `<img src="${COMPANION_SVGS[roommateMatch.partnerKey].img}" alt="${roommateMatch.partnerName}" />`;
+      document.getElementById("pc-rm-desc").textContent = roommateMatch.desc;
+      document.getElementById("pc-clash-label").textContent = `✦ 需磨合：${roommateMatch.clashName}`;
+      document.getElementById("pc-clash-avatar").innerHTML = `<img src="${COMPANION_SVGS[roommateMatch.clashKey].img}" alt="${roommateMatch.clashName}" />`;
+      document.getElementById("pc-clash-desc").textContent = roommateMatch.clashDesc;
+      document.getElementById("pc-spell").textContent = `✦ 今日小窩幸運咒語：${profile.spell}`;
       document.getElementById("pc-tags").innerHTML = tagsEl.innerHTML;
       document.getElementById("pc-secret-code").textContent = secretCode;
 
@@ -1829,8 +1938,8 @@
 
       try {
         const canvas = await html2canvas(postcardEl, {
-          width: 420,
-          height: 630,
+          width: 480,
+          height: 720,
           scale: 3,
           backgroundColor: "#F6EFE6",
           useCORS: true
