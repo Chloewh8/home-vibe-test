@@ -806,7 +806,45 @@
       border-radius: 16px;
       border: 1px solid var(--beige-line);
       display: block;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      -webkit-touch-callout: default;
+      -webkit-user-select: auto;
+      user-select: auto;
+    }
+
+    .save-modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn-outline {
+      width: 100%;
+      border: 1px solid var(--beige-line);
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      cursor: pointer;
+    }
+
+    .save-modal-sub {
+      font-size: 0.74rem;
+      color: var(--grey-muted);
+      line-height: 1.5;
+    }
+
+    .match-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--theme-soft);
+      border: 1px solid var(--theme-main);
+      font-size: 0.7rem;
+      color: var(--theme-deep);
     }
   </style>
 </head>
@@ -901,6 +939,8 @@
 
           <div class="analysis-label">✦ 給小窩精靈的日常靈感</div>
           <p class="result-desc" id="result-advice"></p>
+          <div class="analysis-label">✦ 今日小窩幸運咒語</div>
+          <p class="result-desc" id="result-spell" style="font-weight:500; color:var(--text-main);"></p>
         </div>
 
         <div class="result-tags" id="result-tags"></div>
@@ -925,9 +965,13 @@
   <!-- Image Save Preview Modal (guarantees mobile & LINE browser saving) -->
   <div id="save-modal" class="save-modal hidden" role="dialog" aria-modal="true" aria-label="儲存小窩精靈卡">
     <div class="save-modal-box fade-in">
-      <p class="save-modal-tip">圖片已生成！手機可直接<strong>長按圖片</strong>儲存 ♡</p>
+      <p class="save-modal-tip">小窩精靈卡已生成！點下方分享存圖或長按圖片 ♡</p>
       <img id="save-modal-img" class="save-modal-img" alt="我的小窩精靈卡" />
-      <button type="button" id="btn-close-modal" class="btn-primary">關閉預覽</button>
+      <div class="save-modal-actions">
+        <button type="button" id="btn-share-img" class="btn-primary btn-save" style="margin-top:0;">分享 / 存進相簿</button>
+        <button type="button" id="btn-close-modal" class="btn-outline">關閉</button>
+      </div>
+      <p class="save-modal-sub">若在 LINE 內無法長按存圖，可點右下角「用預設瀏覽器開啟」或直接手機截圖 ♡</p>
     </div>
   </div>
 
@@ -981,6 +1025,7 @@
         luckyColor: "燕麥奶白 × 焦糖杏",
         magicName: "暖呼呼食癒魔法",
         magicDesc: "只要你待在空間裡，就能施展把平凡食材變成暖心料理的魔法！哪怕只是一人份的簡單宵夜，也能替自己和身邊的人召喚出被照顧的幸福感。",
+        spell: "「今晚替自己準備一點熱呼呼的食物，好運就會順著香氣走進門 ♡」",
         desc: "你是一隻對「溫度與煙火氣」特別有感應的奶油系精靈。你的快樂很純粹，只要空間裡飄著一點熱騰騰的食物香氣，就能把忙碌的一天瞬間治癒。",
         advice: "你的小窩適合保留一處充滿溫度的「小小飲食角落」，搭配奶油白或柔霧感的器皿與小工具，讓你的食癒魔法隨時都能發動。",
         stats: [
@@ -998,6 +1043,7 @@
         luckyColor: "靜謐天藍 × 奶油白",
         magicName: "空間淨空魔法",
         magicDesc: "你擁有像一陣微風吹過般、讓灰塵與煩躁瞬間消失的淨空魔法！只要空間回到乾乾淨淨、有條理的狀態，你的能量條就會立刻回滿。",
+        spell: "「順手清出一小塊乾淨留白，明天的心情就會像晴朗天空一樣透亮 ♡」",
         desc: "你是一隻嚮往留白與呼吸感的天藍系精靈。不喜歡被太多雜物綁架，俐落順手、視線所及都清爽有序的生活節奏，最能讓你感到自由。",
         advice: "在挑選居家小物時，線條簡約、低飽和粉灰或米白色系、能「順手施展清爽魔法」的單品最符合你的精靈頻率。",
         stats: [
@@ -1015,6 +1061,7 @@
         luckyColor: "乾燥玫瑰粉 × 柔米白",
         magicName: "日常可愛化魔法",
         magicDesc: "你擁有把「無聊日常」瞬間變成「可愛風景」的神奇魔法！就算只是整理桌面或清潔空間，只要加上喜歡的小設計與溫柔香氣，心情就會立刻亮起來。",
+        spell: "「替生活多加一點可愛的小儀式，平凡的星期幾也會閃閃發光 ♡」",
         desc: "你是一隻對細節、色彩與氣味都極度敏銳的玫瑰粉精靈，擅長在生活縫隙裡替自己製造小驚喜，把日子過得香香又可愛。",
         advice: "別委屈自己用長得太冰冷的日用品！把身邊的小工具換成帶點可愛巧思或淡淡香氣的款式，就能讓你的可愛化魔法威力加倍。",
         stats: [
@@ -1032,6 +1079,7 @@
         luckyColor: "鼠尾草草綠 × 柔奶茶",
         magicName: "角落招福魔法",
         magicDesc: "你擁有讓小窩角落「自動吸引好運」的招福魔法！只要把喜歡的小擺飾放進視線裡，每次回到房間看到微笑一下，好運氣就會悄悄靠近。",
+        spell: "「每天出門前對著喜歡的小角落微笑一下，今天會是幸運的一天 ♡」",
         desc: "你是一隻把空間當成微型美術館的鼠尾草系精靈，很重視生活裡的「一眼心動」，懂得用可愛小物件替自己打造專屬的開運小宇宙。",
         advice: "挑東西時比起單純的機能，你更在意它能不能替空間帶來好心情。帶點手作溫度或開運寓意的小擺件，最能啟動你的招福魔法。",
         stats: [
@@ -1049,6 +1097,7 @@
         luckyColor: "暖奶茶灰 × 燕麥白",
         magicName: "安心結界魔法",
         magicDesc: "你擁有替整個小窩張開「溫柔保護罩」的安心結界魔法！外柔內剛的你，最擅長讓待在這個空間裡的人感到踏實、安全又徹底放鬆。",
+        spell: "「把世界關在門外，今晚在你的溫柔結界裡安心睡個好覺 ♡」",
         desc: "你是一隻把家當成避風港的暖奶茶系精靈。比起華麗的裝飾，低調耐看、一切都在掌握之中的安穩底氣，才是最讓你心安的力量。",
         advice: "極簡霧面、不張揚卻在關鍵時刻很可靠的設計最符合你的精靈氣場，替空間多留一點防護與秩序感，會讓你睡得特別香甜。",
         stats: [
@@ -1121,7 +1170,7 @@
       {
         id: "recharge",
         type: "single",
-        title: "放假待在小窩裡時，你的「充電開關」通常是怎麼運作的？",
+        title: "守護靈想先了解你的休息節奏！放假待在小窩時，你的「魔力充電開關」通常是？",
         hint: "選一個最能讓你恢復元氣的模式",
         options: [
           { label: "關起門來徹底獨處放空，享受不被打擾的安靜", scores: {} },
@@ -1134,19 +1183,19 @@
       {
         id: "cafe",
         type: "single",
-        title: "走進一間陌生的韓系咖啡廳，你最先被哪個畫面吸引？",
+        title: "守護靈帶你瞬間移動到一間韓系小店，你最先被哪個畫面吸引？",
         hint: "憑第一直覺選一個最在意的細節",
         options: [
           { label: "灑在米白牆面與木桌上的午後陽光", scores: {} },
           { label: "空氣裡剛出爐的麵包與淡淡咖啡香", scores: {} },
-          { label: "櫃檯旁老闆隨手擺放的可愛小物件", scores: {} },
+          { label: "櫃檯旁店主隨手擺放的可愛小物件", scores: {} },
           { label: "店裡安靜舒服、讓人一秒放鬆的節奏", scores: {} }
         ]
       },
       {
         id: "timeOfDay",
         type: "single",
-        title: "一天當中，哪個時刻待在小窩裡最讓你覺得「幸好有這個空間」？",
+        title: "守護靈想替小窩施展第一道光影魔法，一天中你最想把時間停在哪一刻？",
         hint: "想像一下最療癒的時間切片",
         options: [
           { label: "清晨剛醒來、陽光還沒完全刺眼的微光時刻", scores: {} },
@@ -1158,7 +1207,7 @@
       {
         id: "decor",
         type: "single",
-        title: "週末下午想把自己的空間重新佈置一下，你最想先改造哪裡？",
+        title: "守護靈揮動小手想幫你改造空間，你最想先替哪個角落施展佈置魔法？",
         hint: "想像一下最想動手整理的小地方",
         options: [
           { label: "餐桌或小吧台，讓吃飯喝飲料更有儀式感", scores: { A: 2, D: 1 } },
@@ -1171,8 +1220,8 @@
       {
         id: "shop",
         type: "single",
-        title: "逛一家質感生活選物店時，哪一區最容易讓你停下腳步？",
-        hint: "通常你會在哪個貨架前待最久呢",
+        title: "逛進一座藏滿生活靈感的「魔法選物市集」，哪一區最容易讓你停下腳步？",
+        hint: "通常你會在哪個角落待最久呢",
         options: [
           { label: "奶油色系的杯盤與溫柔織品區", scores: {} },
           { label: "淡淡木質與花果調的香氛蠟燭區", scores: {} },
@@ -1184,7 +1233,7 @@
       {
         id: "bgm",
         type: "single",
-        title: "如果把你的理想小窩變成一首背景音樂，它聽起來會像？",
+        title: "如果守護靈能替你的小窩播放專屬背景旋律，它聽起來會像？",
         hint: "選一首最貼近你心裡畫面的旋律",
         options: [
           { label: "星期天早上的輕快 Bossa Nova", scores: {} },
@@ -1196,7 +1245,7 @@
       {
         id: "magic",
         type: "single",
-        title: "如果能偷偷為日常空間加上一個「小魔法」，你最想要？",
+        title: "守護靈決定送給你的小窩一個專屬「日常小魔法」，你最想要哪一種？",
         hint: "選一個最讓你心動的生活狀態",
         options: [
           { label: "隨時都能輕鬆變出暖呼呼的一人份幸福料理", scores: { A: 3 } },
@@ -1209,7 +1258,7 @@
       {
         id: "texture",
         type: "single",
-        title: "閉上眼睛想像一下，這幾種感覺哪一個最像你的小窩？",
+        title: "閉上眼睛感受一下，這幾種魔法氣場哪一個最像你的小窩？",
         hint: "選一個最讓你覺得舒服的色系與狀態",
         options: [
           { label: "溫潤奶油白與霧面陶瓷感，看著就很柔和", scores: { A: 1, D: 2 } },
@@ -1222,14 +1271,14 @@
       {
         id: "exclude",
         type: "multi",
-        title: "最後一題！目前你的小窩裡，哪幾個角落已經打理得最有成就感了？",
-        hint: "可複選；如果都還在慢慢調整中，可直接選最後一項",
+        title: "最後一題！守護靈正在巡視你的小窩結界，目前哪幾個領域的能量已經很飽滿齊全了？",
+        hint: "可複選；如果都還在慢慢聚集中，可直接選最後一項",
         options: [
-          { label: "廚房與餐桌 — 隨時都能開伙煮東西的狀態", excludes: ["A"] },
-          { label: "整潔與收納 — 維持空間乾乾淨淨的工具都齊了", excludes: ["B", "C"] },
-          { label: "氛圍與擺飾 — 窗邊或櫃子已經擺滿喜歡的小物", excludes: ["D"] },
-          { label: "居家安心感 — 各種安全感與防護都安排好了", excludes: ["E"] },
-          { label: "還在慢慢長大中 — 空間還在持續探索與微調！", excludes: [], isNone: true }
+          { label: "廚房與餐桌能量 — 隨時都能開伙變出料理的狀態", excludes: ["A"] },
+          { label: "整潔與淨空能量 — 維持空間乾乾淨淨的工具都齊了", excludes: ["B", "C"] },
+          { label: "氛圍與擺飾能量 — 窗邊或櫃子已經擺滿喜歡的小物", excludes: ["D"] },
+          { label: "居家守護結界 — 各種安全感與防護都安排好了", excludes: ["E"] },
+          { label: "能量還在慢慢聚集中 — 空間還在持續探索與微調！", excludes: [], isNone: true }
         ]
       }
     ];
@@ -1510,13 +1559,14 @@
       document.getElementById("result-magic-label").textContent = `✦ 你的專屬居家魔法：${profile.magicName}`;
       document.getElementById("result-magic").textContent = profile.magicDesc;
       document.getElementById("result-snapshot").textContent = snapshotText;
-      document.getElementById("result-roommate-label").textContent = `✦ 最佳同行守護靈：${roommateMatch.partnerName}`;
+      document.getElementById("result-roommate-label").innerHTML = `✦ 最佳同行守護靈：${roommateMatch.partnerName} <span class="match-badge">契合度 98%</span>`;
       document.getElementById("result-roommate-avatar").innerHTML = `<img src="${COMPANION_SVGS[roommateMatch.partnerKey].img}" alt="${roommateMatch.partnerName}" />`;
       document.getElementById("result-roommate").textContent = roommateMatch.desc;
       document.getElementById("result-clash-label").textContent = `✦ 需磨合的守護靈：${roommateMatch.clashName}`;
       document.getElementById("result-clash-avatar").innerHTML = `<img src="${COMPANION_SVGS[roommateMatch.clashKey].img}" alt="${roommateMatch.clashName}" />`;
       document.getElementById("result-clash").textContent = roommateMatch.clashDesc;
       document.getElementById("result-advice").textContent = profile.advice;
+      document.getElementById("result-spell").textContent = profile.spell;
 
       const statsEl = document.getElementById("aura-stats");
       statsEl.innerHTML = profile.stats.map((s) => `
@@ -1561,6 +1611,8 @@
       }, delay);
     }
 
+    let latestCardBlob = null;
+
     document.getElementById("btn-close-modal").addEventListener("click", () => {
       document.getElementById("save-modal").classList.add("hidden");
     });
@@ -1569,6 +1621,41 @@
       if (e.target.id === "save-modal") {
         document.getElementById("save-modal").classList.add("hidden");
       }
+    });
+
+    function triggerBlobDownload(blob) {
+      if (!blob) return;
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = "我的小窩精靈卡.png";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+    }
+
+    document.getElementById("btn-share-img").addEventListener("click", async () => {
+      const shareBtn = document.getElementById("btn-share-img");
+      if (!latestCardBlob) return;
+
+      const file = new File([latestCardBlob], "我的小窩精靈卡.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "我的小窩精靈卡",
+            text: "測出我的小窩精靈與居家守護靈了 ♡"
+          });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      triggerBlobDownload(latestCardBlob);
+      shareBtn.textContent = "已觸發下載（若無反應請直接截圖）";
+      setTimeout(() => { shareBtn.textContent = "分享 / 存進相簿"; }, 2500);
     });
 
     document.getElementById("btn-save-card").addEventListener("click", async () => {
@@ -1591,25 +1678,13 @@
         });
 
         const dataUrl = canvas.toDataURL("image/png");
+        latestCardBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 
-        // Trigger file download (append to body for reliable browser support)
-        canvas.toBlob((blob) => {
-          if (blob) {
-            const blobUrl = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = blobUrl;
-            link.download = "我的小窩精靈卡.png";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-          }
-        }, "image/png");
+        triggerBlobDownload(latestCardBlob);
 
-        // Also show preview modal so LINE/Safari/mobile users can always long-press to save
         document.getElementById("save-modal-img").src = dataUrl;
         document.getElementById("save-modal").classList.remove("hidden");
-        btn.textContent = "已生成！可長按圖片或查看下載 ♡";
+        btn.textContent = "已生成！可點分享存圖或截圖 ♡";
       } catch (err) {
         btn.textContent = "請直接手機截圖保存 ♡";
       } finally {
