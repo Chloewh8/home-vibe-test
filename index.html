@@ -817,6 +817,98 @@
       user-select: auto;
     }
 
+    /* Hidden 4x6 (2:3) Postcard Export Canvas (420 x 630 -> 1260 x 1890 @3x) */
+    .postcard-export {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 420px;
+      height: 630px;
+      padding: 20px;
+      background: #F6EFE6;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      z-index: -1;
+    }
+
+    .postcard-inner {
+      width: 100%;
+      height: 100%;
+      background: #FFFDF9;
+      border: 1.5px solid var(--theme-main, #E3C1C0);
+      border-radius: 20px;
+      padding: 22px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .postcard-inner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--beige-pill), var(--theme-main, #E3C1C0), var(--beige-line));
+    }
+
+    .pc-portrait-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      margin: 6px auto 10px;
+    }
+
+    .pc-portrait-frame {
+      width: 132px;
+      height: 132px;
+      border-radius: 22px;
+      background: #F5F0EE;
+      border: 1.5px solid var(--theme-main, #E3C1C0);
+      overflow: hidden;
+    }
+
+    .pc-portrait-frame img,
+    .pc-animal-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pc-animal-badge {
+      position: absolute;
+      right: -8px;
+      bottom: -8px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #F5F0EE;
+      border: 2px solid #FFFDF9;
+      overflow: hidden;
+    }
+
+    .pc-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--beige-line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .pc-spell {
+      background: var(--theme-soft, #F5E5E4);
+      border: 1px dashed var(--theme-main, #E3C1C0);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
     .save-modal-actions {
       display: flex;
       gap: 8px;
@@ -966,6 +1058,39 @@
       <button type="button" id="btn-replay" class="replay-btn">再測一次</button>
     </section>
   </main>
+
+  <!-- Hidden 4x6 Postcard Layout for Print-Ready Export -->
+  <div id="postcard-export" class="postcard-export" aria-hidden="true">
+    <div class="postcard-inner">
+      <div>
+        <div class="result-badge" style="margin-bottom:8px;">HOME SPIRIT POSTCARD</div>
+        <div class="pc-portrait-wrap">
+          <div class="pc-portrait-frame" id="pc-svg-box"></div>
+          <div class="pc-animal-badge" id="pc-animal-badge"></div>
+        </div>
+        <div class="result-style-name" id="pc-title" style="font-size:1.25rem;"></div>
+        <div class="result-style-en" id="pc-en" style="margin-bottom:4px;"></div>
+        <div class="result-companion-note" id="pc-companion" style="margin-bottom:10px;"></div>
+      </div>
+
+      <div class="aura-stats" id="pc-stats" style="margin-bottom:8px; padding:10px 12px;"></div>
+
+      <div class="pc-box" style="margin-bottom:8px;">
+        <div class="analysis-label" id="pc-magic-label" style="margin-bottom:2px;"></div>
+        <p class="result-desc" id="pc-magic-desc" style="font-size:0.77rem; line-height:1.55; margin-bottom:0;"></p>
+      </div>
+
+      <div class="pc-spell" id="pc-spell"></div>
+
+      <div>
+        <div class="result-tags" id="pc-tags" style="margin:8px 0 8px;"></div>
+        <div class="secret-archive" style="padding-top:8px;">
+          <span>NEW CHAPTER 2026</span>
+          <span class="secret-code-pill" id="pc-secret-code"></span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Image Save Preview Modal (guarantees mobile & LINE browser saving) -->
   <div id="save-modal" class="save-modal hidden" role="dialog" aria-modal="true" aria-label="儲存小窩精靈卡">
@@ -1600,6 +1725,23 @@
 
       document.getElementById("secret-code").textContent = secretCode;
 
+      // Populate hidden 4x6 Postcard Export layout
+      const pcEl = document.getElementById("postcard-export");
+      pcEl.style.setProperty("--theme-soft", profile.theme.soft);
+      pcEl.style.setProperty("--theme-main", profile.theme.main);
+      pcEl.style.setProperty("--theme-deep", profile.theme.deep);
+      document.getElementById("pc-svg-box").innerHTML = `<img src="${portrait.mainImg}" alt="${profile.title}" />`;
+      document.getElementById("pc-animal-badge").innerHTML = `<img src="${portrait.animalImg}" alt="${portrait.animalName}" />`;
+      document.getElementById("pc-title").textContent = profile.title;
+      document.getElementById("pc-en").textContent = profile.en;
+      document.getElementById("pc-companion").textContent = `契約守護靈：${companion.name}（${companion.sub}）`;
+      document.getElementById("pc-stats").innerHTML = statsEl.innerHTML;
+      document.getElementById("pc-magic-label").textContent = `✦ 專屬居家魔法：${profile.magicName}`;
+      document.getElementById("pc-magic-desc").textContent = profile.magicDesc;
+      document.getElementById("pc-spell").textContent = `✦ 幸運咒語：${profile.spell}`;
+      document.getElementById("pc-tags").innerHTML = tagsEl.innerHTML;
+      document.getElementById("pc-secret-code").textContent = secretCode;
+
       const saveBtn = document.getElementById("btn-save-card");
       saveBtn.textContent = "儲存我的小窩精靈卡";
       saveBtn.disabled = false;
@@ -1675,7 +1817,7 @@
 
     document.getElementById("btn-save-card").addEventListener("click", async () => {
       const btn = document.getElementById("btn-save-card");
-      const cardEl = document.getElementById("result-card");
+      const postcardEl = document.getElementById("postcard-export");
 
       if (typeof html2canvas !== "function") {
         btn.textContent = "請直接手機截圖保存 ♡";
@@ -1683,11 +1825,13 @@
       }
 
       btn.disabled = true;
-      btn.textContent = "正在生成小窩精靈卡⋯";
+      btn.textContent = "正在生成 4×6 明信片⋯";
 
       try {
-        const canvas = await html2canvas(cardEl, {
-          scale: 2,
+        const canvas = await html2canvas(postcardEl, {
+          width: 420,
+          height: 630,
+          scale: 3,
           backgroundColor: "#F6EFE6",
           useCORS: true
         });
