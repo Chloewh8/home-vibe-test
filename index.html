@@ -1620,6 +1620,7 @@
     }
 
     let latestCardBlob = null;
+    const isInAppBrowser = /Line|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
 
     document.getElementById("btn-close-modal").addEventListener("click", () => {
       document.getElementById("save-modal").classList.add("hidden");
@@ -1632,7 +1633,7 @@
     });
 
     function triggerBlobDownload(blob) {
-      if (!blob) return;
+      if (!blob || isInAppBrowser) return;
       const blobUrl = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = blobUrl;
@@ -1661,8 +1662,14 @@
         }
       }
 
+      if (isInAppBrowser) {
+        shareBtn.textContent = "LINE 內不支援下載，請直接手機截圖 ♡";
+        setTimeout(() => { shareBtn.textContent = "分享 / 存進相簿"; }, 3000);
+        return;
+      }
+
       triggerBlobDownload(latestCardBlob);
-      shareBtn.textContent = "已觸發下載（若無反應請直接截圖）";
+      shareBtn.textContent = "已觸發下載 ♡";
       setTimeout(() => { shareBtn.textContent = "分享 / 存進相簿"; }, 2500);
     });
 
@@ -1688,11 +1695,15 @@
         const dataUrl = canvas.toDataURL("image/png");
         latestCardBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 
-        triggerBlobDownload(latestCardBlob);
+        if (!isInAppBrowser) {
+          triggerBlobDownload(latestCardBlob);
+        }
 
         document.getElementById("save-modal-img").src = dataUrl;
         document.getElementById("save-modal").classList.remove("hidden");
-        btn.textContent = "已生成！可點分享存圖或截圖 ♡";
+        btn.textContent = isInAppBrowser
+          ? "已生成完整圖卡！可直接截圖保存 ♡"
+          : "已生成！可點分享存圖或下載 ♡";
       } catch (err) {
         btn.textContent = "請直接手機截圖保存 ♡";
       } finally {
